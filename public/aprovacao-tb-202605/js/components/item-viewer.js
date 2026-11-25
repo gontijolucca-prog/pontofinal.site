@@ -12,7 +12,7 @@ import { currentContentSig } from "../data-loader.js";
 import { userIsEditing } from "../utils/user-editing.js";
 import { fmtToHtml } from "../lib/rich-text.js";
 
-const BRAND_LABELS = { techbody: "TechBody", techbody_u: "TechBody U", luiz_santana: "Luiz Santana" };
+const BRAND_LABELS = { techbody: "TechBody", techbody_u: "TechBody U" };
 const ROLE_LABELS = { hook: "Hook", demo: "Desenvolvimento", proof: "Prova", development: "Desenvolvimento", cta: "CTA", outro: "Fecho", intro: "Intro" };
 
 class ItemViewer extends HTMLElement {

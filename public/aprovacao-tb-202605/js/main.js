@@ -83,8 +83,6 @@ function applyHourOverrides() {
 }
 
 function isBrandAllowed(brand) {
-  // Filtra items que não pertencem a esta página (ex: luiz_santana não
-  // aparece na página TB, techbody não aparece na página Luiz).
   if (!BRANDS_FILTER || !BRANDS_FILTER.length) return true;
   return BRANDS_FILTER.includes(brand);
 }
@@ -395,7 +393,7 @@ function render() {
     gg.innerHTML = "";
     const allSorted = [...items].sort(sortBySchedule);
     // Agrupar por marca → formato. Publicados vão para grupo separado.
-    const BRAND_NAMES = { techbody: "TechBody", techbody_u: "TechBody U", luiz_santana: "Luiz Santana" };
+    const BRAND_NAMES = { techbody: "TechBody", techbody_u: "TechBody U" };
     const FORMAT_NAMES = { carrossel: "Carrosséis", story: "Stories", reel: "Reels" };
     const FORMAT_ORDER = ["carrossel", "story", "reel"];
     // Função para saber o status efectivo (items.json status tem prioridade)

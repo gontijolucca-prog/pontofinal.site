@@ -1,8 +1,7 @@
 name: Approval Pages Check
 
-# Guard-rails das páginas de aprovação:
-#   1. triple de versão consistente (index.html meta == config.js == version.txt)
-#   2. gémeas TB/Luiz em sincronia (exceto config/data/version)
+# Guard-rail das páginas de aprovação:
+#   triple de versão consistente (index.html meta == config.js == version.txt)
 # Falha o PR/push antes de o drift chegar aos clientes.
 
 on:
@@ -11,7 +10,6 @@ on:
     paths:
       - "public/aprovacao-*/**"
       - "scripts/bump_version.py"
-      - "scripts/twin_sync_check.py"
   pull_request:
     paths:
       - "public/aprovacao-*/**"
@@ -27,6 +25,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Triple de versão consistente
-        run: python3 scripts/bump_version.py --check public/aprovacao-tb-202605 public/aprovacao-luiz-202605
-      - name: Gémeas em sincronia
-        run: python3 scripts/twin_sync_check.py
+        run: python3 scripts/bump_version.py --check public/aprovacao-tb-202605

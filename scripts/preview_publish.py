@@ -44,20 +44,17 @@ UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
 
 DEPLOYS = {
     "cm-approval-tb-v1": "public/aprovacao-tb-202605",
-    "cm-approval-luiz-v1": "public/aprovacao-luiz-202605",
 }
 
 BRAND_COLORS = {
     "techbody": "#e07a3a",
     "techbody_u": "#b06d35",
-    "luiz_santana": "#F69E1E",
     "pontofinal_site": "#FF2A2A",
 }
 
 BRAND_IG = {
     "techbody": "@techbody",
     "techbody_u": "@techbody_u",
-    "luiz_santana": "@luiz_santannaa",
 }
 
 

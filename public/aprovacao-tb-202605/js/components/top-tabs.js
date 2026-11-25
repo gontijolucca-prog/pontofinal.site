@@ -9,7 +9,6 @@ import { BRANDS_FILTER } from "../config.js";
 const BRAND_LABELS = {
   techbody: "TechBody",
   techbody_u: "TechBody U",
-  luiz_santana: "Luiz Santana",
 };
 
 const TABS = [

@@ -72,7 +72,7 @@ async function load(){
     render()
   }catch(e){document.getElementById('sub').textContent='Erro a carregar dados.'}
 }
-const BL={techbody:'TB',techbody_u:'TBU',luiz_santana:'Luiz'},BC={techbody:'#1a5a9a',techbody_u:'#b06d35',luiz_santana:'#333'};
+const BL={techbody:'TB',techbody_u:'TBU'},BC={techbody:'#1a5a9a',techbody_u:'#b06d35'};
 const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sab'];
 function cta(it){
   const s=(it.slides_text||[]).slice(-1)[0];const l=((s?.text_overlay||s?.text||'')).toLowerCase();

@@ -9,7 +9,7 @@ Se os três divergirem, o version-gate dispara reloads aos clientes — bump
 sempre com este script, nunca à mão.
 
 Uso:
-  python3 scripts/bump_version.py public/aprovacao-tb-202605 public/aprovacao-luiz-202605
+  python3 scripts/bump_version.py public/aprovacao-tb-202605
   python3 scripts/bump_version.py --check public/aprovacao-tb-202605   # só valida, exit 1 se divergir
 """
 

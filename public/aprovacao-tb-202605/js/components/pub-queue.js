@@ -36,7 +36,6 @@ const EXPECTED_DIMS = {
 const BRAND_LABELS = {
   techbody: "TechBody",
   techbody_u: "TechBody U",
-  luiz_santana: "Luiz Santana",
 };
 
 const MONTH_LABELS = {

@@ -889,7 +889,7 @@ export const approvalStore = {
   },
 
   // Texto SECUNDÁRIO de um slide (.slide__hook). Alguns slides têm 2 textos —
-  // p.ex. o slide 1 do Luiz: o título grande + a linha pequena por baixo. Este
+  // p.ex. o slide 1: o título grande + a linha pequena por baixo. Este
   // override tem key própria (`:hook:copy`) para não colidir com o título.
   async setSlideHookCopy(itemId, slideN, text) {
     const author = await ensureAuthor();

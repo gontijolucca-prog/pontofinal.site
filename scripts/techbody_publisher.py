@@ -20,7 +20,6 @@ Env obrigatório:
   IG_TOKEN_TECHBODY,   IG_USER_ID_TECHBODY
   IG_TOKEN_TECHBODY_U, IG_USER_ID_TECHBODY_U
 Opcional:
-  IG_TOKEN_LUIZ_SANTANA, IG_USER_ID_LUIZ_SANTANA
   DRY_RUN=1  → não publica, só mostra o plano.
 """
 
@@ -98,12 +97,10 @@ def run_quality_gate():
 # namespace de aprovação → deploy folder; marca → conta IG
 DEPLOYS = {
     "cm-approval-tb-v1": "public/aprovacao-tb-202605",
-    "cm-approval-luiz-v1": "public/aprovacao-luiz-202605",
 }
 BRAND_ENV = {
     "techbody": ("IG_TOKEN_TECHBODY", "IG_USER_ID_TECHBODY"),
     "techbody_u": ("IG_TOKEN_TECHBODY_U", "IG_USER_ID_TECHBODY_U"),
-    "luiz_santana": ("IG_TOKEN_LUIZ_SANTANA", "IG_USER_ID_LUIZ_SANTANA"),
 }
 
 SB_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
@@ -532,7 +529,7 @@ def main():
             if PUBLISH_ONLY and iid not in PUBLISH_ONLY:
                 continue
             # peças só-preview vivem na página de aprovação mas NUNCA publicam,
-            # mesmo aprovadas (ex.: stories do Luiz, decisão 2026-06-10)
+            # mesmo aprovadas (decisão 2026-06-10)
             if item.get("preview_only"):
                 continue
             base = state.get(iid, {})

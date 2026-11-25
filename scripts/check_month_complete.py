@@ -2,7 +2,7 @@
 """
 Deteta meses 100% aprovados e pede geração do mês seguinte.
 
-Para cada deploy de aprovação (TB+TBU, Luiz):
+Para cada deploy de aprovação (TB+TBU):
   - se TODOS os items do mês corrente estão 'approved' no Supabase
   - e o mês seguinte ainda não tem items
   → escreve uma linha em $GITHUB_OUTPUT (gen_needed=1, gen_summary=...)
@@ -45,7 +45,6 @@ def free_photos(brand):
 
 DEPLOYS = {
     "cm-approval-tb-v1": ("public/aprovacao-tb-202605", "TechBody + TechBody U"),
-    "cm-approval-luiz-v1": ("public/aprovacao-luiz-202605", "Luiz Santana"),
 }
 
 SB_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")

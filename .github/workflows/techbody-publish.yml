@@ -34,16 +34,12 @@ jobs:
         env:
           TB: ${{ secrets.IG_TOKEN_TECHBODY }}
           TBU: ${{ secrets.IG_TOKEN_TECHBODY_U }}
-          LUIZ: ${{ secrets.IG_TOKEN_LUIZ_SANTANA }}
         run: |
-          echo "Tokens: TB=${TB:+✓} TBU=${TBU:+✓} LUIZ=${LUIZ:+✓}"
-          if [ -z "$TB" ] && [ -z "$TBU" ] && [ -z "$LUIZ" ]; then
+          echo "Tokens: TB=${TB:+✓} TBU=${TBU:+✓}"
+          if [ -z "$TB" ] && [ -z "$TBU" ]; then
             echo "Sem tokens configurados — salto." && echo "run=0" >> "$GITHUB_OUTPUT"
           else
             echo "run=1" >> "$GITHUB_OUTPUT"
-          fi
-          if [ -z "$LUIZ" ]; then
-            echo "⚠ AVISO: Token Luiz Santana não encontrado — items Luiz serão ignorados"
           fi
 
       - name: Validar publish_only obrigatório
@@ -66,8 +62,6 @@ jobs:
           IG_USER_ID_TECHBODY: ${{ secrets.IG_USER_ID_TECHBODY }}
           IG_TOKEN_TECHBODY_U: ${{ secrets.IG_TOKEN_TECHBODY_U }}
           IG_USER_ID_TECHBODY_U: ${{ secrets.IG_USER_ID_TECHBODY_U }}
-          IG_TOKEN_LUIZ_SANTANA: ${{ secrets.IG_TOKEN_LUIZ_SANTANA }}
-          IG_USER_ID_LUIZ_SANTANA: ${{ secrets.IG_USER_ID_LUIZ_SANTANA }}
           DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
           PUBLISH_ENABLED: ${{ secrets.PUBLISH_ENABLED }}
           PUBLISH_ONLY: ${{ github.event.inputs.publish_only || '' }}
@@ -98,7 +92,7 @@ jobs:
           TITLE="Gerar conteúdo do mês seguinte"
           EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$TITLE in:title" --json number --jq length)
           if [ "$EXISTING" = "0" ]; then
-            BODY=$(printf 'Deteção automática: %s\n\nCorrer a geração via content-machine (copy-first, leis de marca TB/TBU/Luiz, standard r03) e carregar os novos items na página de aprovação.' "$SUMMARY")
+            BODY=$(printf 'Deteção automática: %s\n\nCorrer a geração via content-machine (copy-first, leis de marca TB/TBU, standard r03) e carregar os novos items na página de aprovação.' "$SUMMARY")
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
           else
             echo "Issue já aberta — não duplico."

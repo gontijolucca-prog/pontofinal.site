@@ -8,7 +8,7 @@ import { APP_VERSION } from "../config.js";
 import { currentContentSig } from "../data-loader.js";
 import { fmtToHtml, htmlToFmt } from "../lib/rich-text.js";
 
-const BRAND_LABELS = { techbody: "TechBody", techbody_u: "TechBody U", luiz_santana: "Luiz Santana" };
+const BRAND_LABELS = { techbody: "TechBody", techbody_u: "TechBody U" };
 const REF_CODE = id => (id || "").split("-").pop();
 
 

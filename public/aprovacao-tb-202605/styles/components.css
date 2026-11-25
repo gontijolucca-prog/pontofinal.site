@@ -240,7 +240,6 @@
 }
 .cal-chip[data-brand="techbody"]     .cal-chip__brand { background: var(--text); color: var(--bg); border-color: var(--text); }
 .cal-chip[data-brand="techbody_u"]   .cal-chip__brand { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-.cal-chip[data-brand="luiz_santana"] .cal-chip__brand { background: #5b6f4a; color: var(--bg); border-color: #5b6f4a; }
 .cal-chip__fmt  { letter-spacing: 0.08em; }
 .cal-chip__hour { color: var(--text-mute); font-weight: 700; }
 .cal-chip__title {
@@ -357,7 +356,6 @@
 }
 .agenda-item[data-brand="techbody"]     .agenda-item__brand { background: var(--text); color: var(--bg); border-color: var(--text); }
 .agenda-item[data-brand="techbody_u"]   .agenda-item__brand { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-.agenda-item[data-brand="luiz_santana"] .agenda-item__brand { background: #5b6f4a; color: var(--bg); border-color: #5b6f4a; }
 .agenda-item__fmt { font: 700 10px/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-mute); }
 .agenda-item__title { font: 800 12px/1.2 var(--font-heavy); letter-spacing: -0.005em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -3881,7 +3879,6 @@ article.card.is-located { animation: card-locate-flash 2.6s ease-out; }
   border-color: var(--text);
 }
 .published-item[data-brand="techbody_u"] .published-item__brand { background: var(--accent); border-color: var(--accent); }
-.published-item[data-brand="luiz_santana"] .published-item__brand { background: #5b6f4a; color: var(--bg); border-color: #5b6f4a; }
 .published-item__title {
   font: 700 var(--t-xs)/1.2 var(--font-mono);
   white-space: nowrap;

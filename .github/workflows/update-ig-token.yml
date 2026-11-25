@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       brand:
-        description: "Brand name (luiz_santana, techbody, techbody_u)"
+        description: "Brand name (techbody, techbody_u)"
         required: true
         type: string
       token:

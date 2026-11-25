@@ -9,7 +9,7 @@ import { currentContentSig } from "../data-loader.js";
 import { fitScaledFrame, dimsFor } from "../lib/fit-frame.js";
 import { fmtToHtml, htmlToFmt } from "../lib/rich-text.js";
 
-const BRAND_LABELS = { techbody: "TechBody", techbody_u: "TechBody U", luiz_santana: "Luiz Santana" };
+const BRAND_LABELS = { techbody: "TechBody", techbody_u: "TechBody U" };
 const REF_CODE = id => (id || "").split("-").pop();
 
 
@@ -168,7 +168,7 @@ class CarrosselRow extends HTMLElement {
   // Aplica texto editável ao título do slide preservando formatação (<br>, <em>).
   _editFrameH1(n, text) { const t = this._headingEl(n); if (t) t.innerHTML = fmtToHtml(text); }
   // Texto SECUNDÁRIO do slide (.slide__hook) — a linha pequena por baixo do
-  // título. Só existe em alguns slides (ex.: slide 1 do Luiz). null se não há.
+  // título. Só existe em alguns slides. null se não há.
   _hookEl(n) {
     const f = this._previewFrame(); if (!f) return null;
     try { const doc = f.contentDocument; return doc ? doc.querySelector(`#slide-${n} .slide__hook`) : null; }

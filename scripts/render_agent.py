@@ -40,7 +40,6 @@ EXPECTED_DIMS = {
 
 DEPLOYS = {
     "cm-approval-tb-v1": "public/aprovacao-tb-202605",
-    "cm-approval-luiz-v1": "public/aprovacao-luiz-202605",
 }
 
 

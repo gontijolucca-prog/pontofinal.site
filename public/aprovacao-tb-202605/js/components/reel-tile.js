@@ -6,7 +6,7 @@ import { approvalStore } from "../stores/approval-store.js";
 import { APP_VERSION } from "../config.js";
 import { currentContentSig } from "../data-loader.js";
 
-const BRAND_LABELS = { techbody: "TechBody", techbody_u: "TechBody U", luiz_santana: "Luiz Santana" };
+const BRAND_LABELS = { techbody: "TechBody", techbody_u: "TechBody U" };
 const REF_CODE = id => (id || "").split("-").pop();
 
 const ROLE_LABELS = { hook: "Hook", demo: "Desenvolvimento", proof: "Prova", development: "Desenvolvimento", cta: "CTA", outro: "Fecho", intro: "Intro" };

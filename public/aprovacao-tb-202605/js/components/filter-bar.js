@@ -8,7 +8,6 @@
 const BRAND_LABEL = {
   techbody:     "TechBody",
   techbody_u:   "TechBody U",
-  luiz_santana: "Luiz Santana",
 };
 
 const FMT_LABEL = {

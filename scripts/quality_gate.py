@@ -43,7 +43,6 @@ MIN_FILE_SIZE = 50_000
 
 DEPLOYS = {
     "cm-approval-tb-v1": "public/aprovacao-tb-202605",
-    "cm-approval-luiz-v1": "public/aprovacao-luiz-202605",
 }
 
 # UA de browser para contornar Cloudflare
