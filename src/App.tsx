@@ -13,6 +13,7 @@ const Contrato = lazy(() => import('./pages/Contrato'));
 const MapaConteudos = lazy(() => import('./pages/MapaConteudos'));
 const CRM = lazy(() => import('./pages/CRM'));
 const PortfolioLucca = lazy(() => import('./pages/PortfolioLucca'));
+const Inbox = lazy(() => import('./pages/Inbox'));
 
 function RouteFallback() {
   return (
@@ -29,7 +30,8 @@ function Layout() {
     || location.pathname === '/contrato'
     || location.pathname === '/mapa-conteudos'
     || location.pathname === '/crm'
-    || location.pathname === '/portfolio/lucca';
+    || location.pathname === '/portfolio/lucca'
+    || location.pathname === '/inbox';
 
   useEffect(() => {
     document.body.classList.toggle('pf-public', !isFullPage);
@@ -56,6 +58,7 @@ function Layout() {
             <Route path="/mapa-conteudos" element={<MapaConteudos />} />
             <Route path="/crm" element={<CRM />} />
             <Route path="/portfolio/lucca" element={<PortfolioLucca />} />
+            <Route path="/inbox" element={<Inbox />} />
           </Routes>
         </Suspense>
       </div>
