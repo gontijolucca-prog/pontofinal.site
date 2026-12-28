@@ -74,12 +74,18 @@ export async function onRequestPost(context) {
       "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + API_KEY,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          // A chave web do Firebase está restrita por referrer ao domínio do site.
+          Referer: "https://pontofinal.site/",
+          Origin: "https://pontofinal.site",
+        },
         body: JSON.stringify({ email, password: env.INBOX_AUTH_PASS, returnSecureToken: true }),
       }
     );
     const data = await res.json();
     if (!res.ok || !data.idToken) {
+      console.error("inbox signin failed", res.status, data && data.error && data.error.message);
       return json({ ok: false, error: "inbox_signin_failed" }, 502);
     }
     idToken = data.idToken;
