@@ -845,9 +845,10 @@ body.pf-public main::after {
   justify-content: center;
   opacity: 0;
   transform: translateY(16px) scale(0.965);
+  /* o cartão que sai desvanece depressa para não se sobrepor ao que entra */
   transition:
-    opacity 0.55s var(--pf-ease),
-    transform 0.7s var(--pf-ease);
+    opacity 0.2s ease,
+    transform 0.3s var(--pf-ease);
   pointer-events: none;
   box-shadow: 0 20px 34px -24px rgba(0, 0, 0, 0.55);
 }
@@ -855,6 +856,9 @@ body.pf-public main::after {
 .pf-preview-card.is-on {
   opacity: 1;
   transform: none;
+  transition:
+    opacity 0.45s var(--pf-ease) 0.14s,
+    transform 0.65s var(--pf-ease) 0.06s;
 }
 
 .pf-msg-head {
