@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -31,8 +31,17 @@ function Layout() {
     || location.pathname === '/crm'
     || location.pathname === '/portfolio/lucca';
 
+  useEffect(() => {
+    document.body.classList.toggle('pf-public', !isFullPage);
+    return () => document.body.classList.remove('pf-public');
+  }, [isFullPage]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className={isFullPage ? 'min-h-screen flex flex-col' : 'min-h-screen flex flex-col pf-site'}>
       {!isFullPage && <Navbar />}
       <div className="flex-grow">
         <Suspense fallback={<RouteFallback />}>

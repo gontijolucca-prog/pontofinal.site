@@ -1,31 +1,101 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+
+const NAV = [
+  { label: 'Serviços', id: 'servicos' },
+  { label: 'Como funciona', id: 'como-funciona' },
+  { label: 'Perguntas', id: 'perguntas' },
+  { label: 'Contacto', id: 'contacto' },
+];
 
 export default function Footer() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const go = (id: string) => {
+    if (location.pathname !== '/') {
+      navigate('/');
+      window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 140);
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <footer className="footer border-top-thick">
-        <div className="container footer-content">
-            <div className="footer-brand">
-                <div className="logo">Ponto<span className="logo-accent">final</span>.site_</div>
-                <p>Ferramentas de IA feitas à medida.<br/>Automatizamos o trabalho repetitivo do teu negócio.<br/>Leiria, Portugal.</p>
+    <footer className="pf-footer">
+      <div className="pf-wrap">
+        <div className="pf-footer-top">
+          <div className="pf-footer-brand">
+            <Link to="/" className="pf-logo pf-logo-light" aria-label="PontoFinal.site — início">
+              PontoFinal<em>.</em><span>site</span>
+            </Link>
+            <p>
+              Automações com IA, agentes, sites e landing pages.
+              <br />
+              Feitos em Leiria, a trabalhar para todo o país.
+            </p>
+          </div>
+
+          <div className="pf-footer-cols">
+            <div className="pf-footer-col">
+              <p className="pf-footer-title">Navegar</p>
+              <ul>
+                {NAV.map((l) => (
+                  <li key={l.id}>
+                    <button type="button" className="pf-footer-link" onClick={() => go(l.id)}>
+                      {l.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="footer-links">
-                <h3>Legal</h3>
-                <ul>
-                    <li><Link to="/termos">Termos e Condições</Link></li>
-                    <li><Link to="/privacidade">Política de Privacidade</Link></li>
-                </ul>
+            <div className="pf-footer-col">
+              <p className="pf-footer-title">Contacto</p>
+              <ul>
+                <li>
+                  <a className="pf-footer-link" href="mailto:geral@pontofinal.site">
+                    geral@pontofinal.site
+                  </a>
+                </li>
+                <li>
+                  <span className="pf-footer-text">Leiria, Portugal</span>
+                </li>
+              </ul>
             </div>
-            <div className="footer-links">
-                <h3>Contacto</h3>
-                <ul>
-                    <li><a href="mailto:geral@pontofinal.site">geral@pontofinal.site</a></li>
-                    <li><Link to="/admin" className="footer-admin-link" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Admin</Link></li>
-                </ul>
+            <div className="pf-footer-col">
+              <p className="pf-footer-title">Legal</p>
+              <ul>
+                <li>
+                  <Link className="pf-footer-link" to="/termos">
+                    Termos e Condições
+                  </Link>
+                </li>
+                <li>
+                  <Link className="pf-footer-link" to="/privacidade">
+                    Política de Privacidade
+                  </Link>
+                </li>
+                <li>
+                  <Link className="pf-footer-link" to="/admin">
+                    Admin
+                  </Link>
+                </li>
+              </ul>
             </div>
+          </div>
         </div>
-        <div className="footer-bottom">
-            <p>&copy; 2026 Pontofinal.site. Todos os direitos reservados. Suporte: <a href="mailto:geral@pontofinal.site">geral@pontofinal.site</a></p>
+
+        <div className="pf-footer-mark" aria-hidden="true">
+          PontoFinal<em>.</em>
         </div>
+      </div>
+
+      <div className="pf-wrap pf-footer-bottom">
+        <p>© 2026 Pontofinal.site. Todos os direitos reservados.</p>
+        <p>
+          Suporte:{' '}
+          <a href="mailto:geral@pontofinal.site">geral@pontofinal.site</a>
+        </p>
+      </div>
     </footer>
   );
 }

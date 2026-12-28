@@ -29,10 +29,10 @@
     --shadow-solid-hover: 9px 9px 0px 0px var(--ink);
     --shadow-solid-small: 4px 4px 0px 0px var(--ink);
 
-    /* Typography: display + mono. Pesos extremos 200 vs 800. */
-    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-    --font-display: 'Archivo', 'Arial Black', sans-serif;
-    --font-sans: 'Archivo', Verdana, Geneva, sans-serif;
+    /* Typography: só Helvetica e grotescas do mesmo estilo (Instrument Sans, self-hosted). */
+    --font-mono: 'Helvetica Neue', 'Instrument Sans', Helvetica, sans-serif;
+    --font-display: 'Helvetica Neue', 'Instrument Sans', Helvetica, sans-serif;
+    --font-sans: 'Helvetica Neue', 'Instrument Sans', Helvetica, sans-serif;
 
     /* Layout */
     --container-max: 1200px;
@@ -61,7 +61,7 @@ html {
 }
 
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-family: 'Helvetica Neue', 'Instrument Sans', Helvetica, sans-serif;
     color: var(--ink);
     background-color: var(--paper);
     line-height: 1.6;
