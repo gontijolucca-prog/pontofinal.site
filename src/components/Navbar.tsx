@@ -1,19 +1,33 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useI18n } from '../i18n';
+import LanguageSwitcher, { LanguageSwitcherInline } from './LanguageSwitcher';
 
-const LINKS = [
-  { label: 'Serviços', id: 'servicos' },
-  { label: 'Como funciona', id: 'como-funciona' },
-  { label: 'Perguntas', id: 'perguntas' },
-  { label: 'Contacto', id: 'contacto' },
-];
+// Na página de agentes, estes itens do menu apontam para secções locais.
+const AGENTES_LOCAL: Record<string, string> = {
+  contacto: 'avaliacao',
+  'como-funciona': 'como-funciona',
+};
 
 export default function Navbar() {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const progressRef = useRef<HTMLSpanElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
+
+  const links = useMemo(
+    () => [
+      { label: t.nav.agents, to: '/agentes' },
+      { label: t.nav.services, id: 'servicos' },
+      { label: t.nav.how, id: 'como-funciona' },
+      { label: t.nav.faq, id: 'perguntas' },
+      { label: t.nav.contact, id: 'contacto' },
+    ],
+    [t],
+  );
 
   useEffect(() => {
     const onScroll = () => {
@@ -46,7 +60,10 @@ export default function Navbar() {
       else el.removeAttribute('inert');
     });
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        setOpen(false);
+        burgerRef.current?.focus();
+      }
     };
     const onResize = () => {
       if (window.innerWidth > 960) setOpen(false);
@@ -71,6 +88,13 @@ export default function Navbar() {
 
   const go = (id: string) => {
     setOpen(false);
+    const onAgentes = location.pathname === '/agentes';
+    if (onAgentes && AGENTES_LOCAL[id]) {
+      window.setTimeout(() => {
+        document.getElementById(AGENTES_LOCAL[id])?.scrollIntoView({ behavior: 'smooth' });
+      }, open ? 60 : 0);
+      return;
+    }
     if (location.pathname !== '/') {
       navigate('/');
       window.setTimeout(() => {
@@ -86,29 +110,45 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className={`pf-nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-menu' : ''}`} aria-label="Navegação principal">
+      <nav className={`pf-nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-menu' : ''}`} aria-label={t.nav.mainNav}>
         <div className="pf-wrap pf-nav-inner">
-          <Link to="/" className="pf-logo" onClick={handleLogoClick} aria-label="PontoFinal.site — início">
+          <Link to="/" className="pf-logo" onClick={handleLogoClick} aria-label={t.nav.homeLabel}>
             PontoFinal<em>.</em><span>site</span>
           </Link>
 
           <div className="pf-nav-desktop">
             <div className="pf-nav-links">
-              {LINKS.map((l) => (
-                <button key={l.id} type="button" className="pf-nav-link" onClick={() => go(l.id)}>
-                  {l.label}
-                </button>
-              ))}
+              {links.map((l) =>
+                l.to ? (
+                  <Link
+                    key={l.label}
+                    to={l.to}
+                    className={`pf-nav-link ${location.pathname === l.to ? 'is-current' : ''}`}
+                    aria-current={location.pathname === l.to ? 'page' : undefined}
+                    onClick={() => {
+                      if (location.pathname === l.to) window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                  >
+                    {l.label}
+                  </Link>
+                ) : (
+                  <button key={l.label} type="button" className="pf-nav-link" onClick={() => go(l.id!)}>
+                    {l.label}
+                  </button>
+                ),
+              )}
             </div>
+            <LanguageSwitcher />
             <button type="button" className="pf-btn pf-btn-dark pf-nav-cta" onClick={() => go('contacto')}>
-              Diagnóstico gratuito
+              {t.nav.cta}
             </button>
           </div>
 
           <button
+            ref={burgerRef}
             type="button"
             className={`pf-burger ${open ? 'is-open' : ''}`}
-            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={open}
             aria-controls="pf-mobile-menu"
             onClick={() => setOpen((o) => !o)}
@@ -122,26 +162,45 @@ export default function Navbar() {
 
       <div id="pf-mobile-menu" className={`pf-menu ${open ? 'is-open' : ''}`} aria-hidden={!open}>
         <div className="pf-wrap pf-menu-inner">
-          <nav className="pf-menu-links" aria-label="Menu móvel">
-            {LINKS.map((l, i) => (
-              <button
-                key={l.id}
-                type="button"
-                className="pf-menu-link"
-                style={{ ['--i' as string]: i }}
-                tabIndex={open ? 0 : -1}
-                onClick={() => go(l.id)}
-              >
-                {l.label}
-              </button>
-            ))}
+          <nav className="pf-menu-links" aria-label={t.nav.mobileNav}>
+            {links.map((l, i) =>
+              l.to ? (
+                <Link
+                  key={l.label}
+                  to={l.to}
+                  className="pf-menu-link"
+                  style={{ ['--i' as string]: i }}
+                  tabIndex={open ? 0 : -1}
+                  onClick={() => {
+                    setOpen(false);
+                    if (location.pathname === l.to) {
+                      window.setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 60);
+                    }
+                  }}
+                >
+                  {l.label}
+                </Link>
+              ) : (
+                <button
+                  key={l.label}
+                  type="button"
+                  className="pf-menu-link"
+                  style={{ ['--i' as string]: i }}
+                  tabIndex={open ? 0 : -1}
+                  onClick={() => go(l.id!)}
+                >
+                  {l.label}
+                </button>
+              ),
+            )}
           </nav>
           <div className="pf-menu-foot">
+            <LanguageSwitcherInline tabbable={open} />
             <button type="button" className="pf-btn pf-btn-red pf-btn-lg" tabIndex={open ? 0 : -1} onClick={() => go('contacto')}>
-              Diagnóstico gratuito
+              {t.nav.cta}
             </button>
             <a href="mailto:geral@pontofinal.site" tabIndex={open ? 0 : -1}>
-              geral@pontofinal.site
+              {t.common.email}
             </a>
           </div>
         </div>

@@ -9,6 +9,7 @@ interface InboxItem {
   contacto_metodo: string;
   contacto_valor: string;
   descricao: string;
+  agente_interesse?: string;
 }
 
 const SERVICE_LABELS: Record<string, string> = {
@@ -107,7 +108,7 @@ export default function Inbox() {
     return items.filter((it) => {
       if (service !== 'todos' && (it.plano_interesse || 'outro') !== service) return false;
       if (!q) return true;
-      return `${it.nome_empresa} ${it.contacto_valor} ${it.descricao} ${serviceLabel(it.plano_interesse)}`.toLowerCase().includes(q);
+      return `${it.nome_empresa} ${it.contacto_valor} ${it.descricao} ${it.agente_interesse || ''} ${serviceLabel(it.plano_interesse)}`.toLowerCase().includes(q);
     });
   }, [items, query, service]);
 
@@ -233,6 +234,12 @@ export default function Inbox() {
                   {it.contacto_valor || '—'}
                   <span>{isEmail ? 'e-mail' : 'telefone / WhatsApp'}</span>
                 </a>
+                {it.agente_interesse && (
+                  <p className="ibx-agent">
+                    <span>Agente</span>
+                    {it.agente_interesse}
+                  </p>
+                )}
                 {it.descricao ? (
                   <p className="ibx-desc">{it.descricao}</p>
                 ) : (

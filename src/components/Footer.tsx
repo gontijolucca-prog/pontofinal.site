@@ -1,15 +1,18 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-
-const NAV = [
-  { label: 'Serviços', id: 'servicos' },
-  { label: 'Como funciona', id: 'como-funciona' },
-  { label: 'Perguntas', id: 'perguntas' },
-  { label: 'Contacto', id: 'contacto' },
-];
+import { useI18n } from '../i18n';
 
 export default function Footer() {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const location = useLocation();
+
+  const NAV: { label: string; id?: string; to?: string }[] = [
+    { label: t.footer.navAgents, to: '/agentes' },
+    { label: t.nav.services, id: 'servicos' },
+    { label: t.nav.how, id: 'como-funciona' },
+    { label: t.nav.faq, id: 'perguntas' },
+    { label: t.nav.contact, id: 'contacto' },
+  ];
 
   const go = (id: string) => {
     if (location.pathname !== '/') {
@@ -25,58 +28,66 @@ export default function Footer() {
       <div className="pf-wrap">
         <div className="pf-footer-top">
           <div className="pf-footer-brand">
-            <Link to="/" className="pf-logo pf-logo-light" aria-label="PontoFinal.site — início">
+            <Link to="/" className="pf-logo pf-logo-light" aria-label={t.nav.homeLabel}>
               PontoFinal<em>.</em><span>site</span>
             </Link>
             <p>
-              Automações com IA, agentes, sites e landing pages.
+              {t.footer.tagline1}
               <br />
-              Feitos em Leiria, a trabalhar para todo o país.
+              {t.footer.tagline2}
             </p>
           </div>
 
           <div className="pf-footer-cols">
             <div className="pf-footer-col">
-              <p className="pf-footer-title">Navegar</p>
+              <p className="pf-footer-title">{t.footer.navTitle}</p>
               <ul>
-                {NAV.map((l) => (
-                  <li key={l.id}>
-                    <button type="button" className="pf-footer-link" onClick={() => go(l.id)}>
-                      {l.label}
-                    </button>
-                  </li>
-                ))}
+                {NAV.map((l) =>
+                  l.to ? (
+                    <li key={l.label}>
+                      <Link className="pf-footer-link" to={l.to}>
+                        {l.label}
+                      </Link>
+                    </li>
+                  ) : (
+                    <li key={l.label}>
+                      <button type="button" className="pf-footer-link" onClick={() => go(l.id!)}>
+                        {l.label}
+                      </button>
+                    </li>
+                  ),
+                )}
               </ul>
             </div>
             <div className="pf-footer-col">
-              <p className="pf-footer-title">Contacto</p>
+              <p className="pf-footer-title">{t.footer.contactTitle}</p>
               <ul>
                 <li>
-                  <a className="pf-footer-link" href="mailto:geral@pontofinal.site">
-                    geral@pontofinal.site
+                  <a className="pf-footer-link" href={`mailto:${t.common.email}`}>
+                    {t.common.email}
                   </a>
                 </li>
                 <li>
-                  <span className="pf-footer-text">Leiria, Portugal</span>
+                  <span className="pf-footer-text">{t.common.location}</span>
                 </li>
               </ul>
             </div>
             <div className="pf-footer-col">
-              <p className="pf-footer-title">Legal</p>
+              <p className="pf-footer-title">{t.footer.legalTitle}</p>
               <ul>
                 <li>
                   <Link className="pf-footer-link" to="/termos">
-                    Termos e Condições
+                    {t.footer.terms}
                   </Link>
                 </li>
                 <li>
                   <Link className="pf-footer-link" to="/privacidade">
-                    Política de Privacidade
+                    {t.footer.privacy}
                   </Link>
                 </li>
                 <li>
                   <Link className="pf-footer-link" to="/admin">
-                    Admin
+                    {t.footer.admin}
                   </Link>
                 </li>
               </ul>
@@ -90,10 +101,10 @@ export default function Footer() {
       </div>
 
       <div className="pf-wrap pf-footer-bottom">
-        <p>© 2026 Pontofinal.site. Todos os direitos reservados.</p>
+        <p>{t.footer.rights}</p>
         <p>
-          Suporte:{' '}
-          <a href="mailto:geral@pontofinal.site">geral@pontofinal.site</a>
+          {t.footer.support}{' '}
+          <a href={`mailto:${t.common.email}`}>{t.common.email}</a>
         </p>
       </div>
     </footer>

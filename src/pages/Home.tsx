@@ -1,33 +1,18 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import PipelinePanel from '../components/PipelinePanel';
 import { AgentVisual, FlowVisual, LandingVisual, SiteVisual } from '../components/ServiceVisuals';
 import BeforeAfter from '../components/BeforeAfter';
 import Faq from '../components/Faq';
 import ContactForm from '../components/ContactForm';
 import { useReveal } from '../hooks/useReveal';
+import { Rich, useI18n, usePageMeta } from '../i18n';
 import { ArrowDown, ArrowRight, ArrowUpRight, Asterisk, Check } from '../components/Icons';
 
-const PROCESS_STEPS = [
-  {
-    title: 'Diagnóstico gratuito',
-    text: 'Conversamos sobre o teu negócio e descobrimos onde estás a perder tempo. Sem custo e sem compromisso.',
-  },
-  {
-    title: 'Plano e orçamento',
-    text: 'Desenhamos a solução certa para o teu caso e enviamos um orçamento fechado. Sem surpresas.',
-  },
-  {
-    title: 'Construção e integração',
-    text: 'Construímos, ligamos às tuas ferramentas e testamos contigo até estar tudo a funcionar.',
-  },
-  {
-    title: 'Lançamento e acompanhamento',
-    text: 'Pomos tudo a trabalhar e ficamos por perto para afinar, atualizar e dar suporte.',
-  },
-];
-
 export default function Home() {
-  useReveal();
+  const { t, lang } = useI18n();
+  useReveal(lang);
+  usePageMeta(t.meta.homeTitle, t.meta.homeDescription);
   const [activeStep, setActiveStep] = useState(0);
 
   // Destaca o passo do processo que está no centro do ecrã
@@ -58,27 +43,29 @@ export default function Home() {
           <div className="pf-hero-copy">
             <h1>
               <span className="pf-line">
-                <span style={{ ['--d' as string]: '0.05s' }}>O trabalho</span>
+                <span style={{ ['--d' as string]: '0.05s' }}>
+                  <Rich text={t.home.h1a} />
+                </span>
               </span>
               <span className="pf-line">
-                <span style={{ ['--d' as string]: '0.15s' }}>chato fica</span>
+                <span style={{ ['--d' as string]: '0.15s' }}>
+                  <Rich text={t.home.h1b} />
+                </span>
               </span>
               <span className="pf-line">
                 <span style={{ ['--d' as string]: '0.25s' }}>
-                  com a <em>IA</em>.
+                  <Rich text={t.home.h1c} />
                 </span>
               </span>
             </h1>
-            <p className="pf-hero-sub">
-              Criamos automações, agentes de IA, sites e landing pages feitos à medida do teu negócio. Trabalham por ti 24 horas por dia.
-            </p>
+            <p className="pf-hero-sub">{t.home.sub}</p>
             <div className="pf-hero-cta">
               <button type="button" className="pf-btn pf-btn-red pf-btn-lg" onClick={() => goTo('contacto')}>
-                Pedir diagnóstico gratuito
+                {t.home.cta1}
                 <ArrowRight size={19} />
               </button>
               <button type="button" className="pf-btn pf-btn-ghost pf-btn-lg" onClick={() => goTo('servicos')}>
-                Ver serviços
+                {t.home.cta2}
                 <ArrowDown size={18} />
               </button>
             </div>
@@ -93,7 +80,7 @@ export default function Home() {
         <div className="pf-marquee-track">
           {[0, 1].map((g) => (
             <div className="pf-marquee-group" key={g}>
-              {['Automações com IA', 'Agentes de IA', 'Sites', 'Landing pages', 'Ferramentas internas'].map((word) => (
+              {t.home.marquee.map((word) => (
                 <span key={word} className="pf-marquee-item">
                   {word}
                   <Asterisk size={26} />
@@ -109,65 +96,58 @@ export default function Home() {
         <div className="pf-wrap">
           <div className="pf-sec-head" data-reveal>
             <h2 id="pf-servicos-title" className="pf-h2">
-              Do trabalho repetitivo
+              {t.home.servicesTitle1}
               <br />
-              ao site que vende.
+              {t.home.servicesTitle2}
             </h2>
-            <p className="pf-lead">
-              Podes começar por uma coisa ou juntar tudo. Cada projeto é desenhado à medida do teu negócio — sem pacotes genéricos, sem complicações.
-            </p>
+            <p className="pf-lead">{t.home.servicesLead}</p>
           </div>
 
           <div className="pf-bento">
             <article className="pf-card pf-card-a" data-reveal="scale" style={{ ['--pf-d' as string]: '0ms' }}>
-              <h3>Automações com IA</h3>
-              <p className="pf-card-desc">
-                Ligamos as ferramentas que já usas e pomos a IA a tratar do trabalho repetitivo: respostas, propostas, relatórios e follow-ups.
-              </p>
+              <h3>{t.home.cardA.title}</h3>
+              <p className="pf-card-desc">{t.home.cardA.desc}</p>
               <ul className="pf-tags">
-                <li>Respostas automáticas</li>
-                <li>Relatórios</li>
-                <li>Propostas</li>
-                <li>Follow-ups</li>
+                {t.home.cardA.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
               </ul>
               <FlowVisual />
             </article>
 
             <article className="pf-card pf-card-b" data-reveal="scale" style={{ ['--pf-d' as string]: '90ms' }}>
-              <h3>Agentes de IA</h3>
-              <p className="pf-card-desc">
-                Assistentes que respondem, qualificam e marcam reuniões no teu site e no WhatsApp. A qualquer hora, sem deixar ninguém à espera.
-              </p>
+              <h3>{t.home.cardB.title}</h3>
+              <p className="pf-card-desc">{t.home.cardB.desc}</p>
               <ul className="pf-tags">
-                <li>Site</li>
-                <li>WhatsApp</li>
-                <li>Marcações</li>
+                {t.home.cardB.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
               </ul>
+              <Link to="/agentes" className="pf-card-link">
+                {t.home.cardB.link}
+                <ArrowRight size={17} />
+              </Link>
               <AgentVisual />
             </article>
 
             <article className="pf-card pf-card-c" data-reveal="scale" style={{ ['--pf-d' as string]: '0ms' }}>
-              <h3>Sites para negócios</h3>
-              <p className="pf-card-desc">
-                Sites rápidos, bonitos e feitos para passar confiança a quem te visita — e para aparecer no Google.
-              </p>
+              <h3>{t.home.cardC.title}</h3>
+              <p className="pf-card-desc">{t.home.cardC.desc}</p>
               <ul className="pf-tags">
-                <li>Design à medida</li>
-                <li>Rápidos no telemóvel</li>
-                <li>SEO incluído</li>
+                {t.home.cardC.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
               </ul>
               <SiteVisual />
             </article>
 
             <article className="pf-card pf-card-d" data-reveal="scale" style={{ ['--pf-d' as string]: '90ms' }}>
-              <h3>Landing pages</h3>
-              <p className="pf-card-desc">
-                Páginas focadas num único objetivo: transformar quem clica em cliente. Perfeitas para anúncios, campanhas e lançamentos.
-              </p>
+              <h3>{t.home.cardD.title}</h3>
+              <p className="pf-card-desc">{t.home.cardD.desc}</p>
               <ul className="pf-tags">
-                <li>Campanhas</li>
-                <li>Anúncios</li>
-                <li>Lançamentos</li>
+                {t.home.cardD.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
               </ul>
               <LandingVisual />
             </article>
@@ -178,10 +158,12 @@ export default function Home() {
               <Asterisk size={30} />
             </span>
             <p>
-              Também construímos <strong>ferramentas internas</strong> à medida: painéis, CRMs, calculadoras e geradores.
+              {t.home.alsoBefore}
+              <strong>{t.home.alsoStrong}</strong>
+              {t.home.alsoAfter}
             </p>
             <button type="button" className="pf-link-btn" onClick={() => goTo('contacto')}>
-              Falar do meu projeto
+              {t.home.alsoLink}
               <ArrowRight size={18} />
             </button>
           </div>
@@ -189,7 +171,7 @@ export default function Home() {
       </section>
 
       {/* ============ ANTES / DEPOIS ============ */}
-      <section className="pf-sec pf-compare-sec" aria-label="Antes e depois de automatizar">
+      <section className="pf-sec pf-compare-sec" aria-label={t.compare.groupLabel}>
         <div className="pf-wrap">
           <BeforeAfter />
         </div>
@@ -200,17 +182,17 @@ export default function Home() {
         <div className="pf-wrap pf-process-grid">
           <div className="pf-process-intro" data-reveal>
             <h2 id="pf-process-title" className="pf-h2">
-              Simples do início
+              {t.home.processTitle1}
               <br />
-              ao fim.
+              {t.home.processTitle2}
             </h2>
-            <p className="pf-lead">Do primeiro contacto à automação a trabalhar por ti. Sem complicações e sem surpresas.</p>
+            <p className="pf-lead">{t.home.processLead}</p>
           </div>
 
           <ol className="pf-process-list">
-            {PROCESS_STEPS.map((s, i) => (
+            {t.home.process.map((s, i) => (
               <li
-                key={s.title}
+                key={i}
                 className={`pf-process-step ${activeStep === i ? 'is-active' : ''}`}
                 data-step={i}
                 data-reveal
@@ -234,16 +216,16 @@ export default function Home() {
         <div className="pf-wrap pf-faq-grid">
           <div className="pf-faq-intro" data-reveal>
             <h2 id="pf-faq-title" className="pf-h2">
-              Perguntas
+              {t.home.faqTitle1}
               <br />
-              frequentes.
+              {t.home.faqTitle2}
             </h2>
             <p className="pf-lead">
-              Ficou alguma dúvida? Escreve-nos para{' '}
-              <a className="pf-inline-link" href="mailto:geral@pontofinal.site">
-                geral@pontofinal.site
+              {t.home.faqLeadBefore}
+              <a className="pf-inline-link" href={`mailto:${t.common.email}`}>
+                {t.common.email}
               </a>
-              .
+              {t.home.faqLeadAfter}
             </p>
           </div>
           <div data-reveal style={{ ['--pf-d' as string]: '90ms' }}>
@@ -257,39 +239,27 @@ export default function Home() {
         <div className="pf-wrap pf-contact-grid">
           <div className="pf-contact-copy" data-reveal>
             <h2 id="pf-contact-title" className="pf-h2">
-              Vamos pôr a <em>IA</em> a trabalhar para ti?
+              <Rich text={t.home.contactTitle} />
             </h2>
-            <p className="pf-lead">
-              Conta-nos o que te tira tempo. O diagnóstico é gratuito e sem compromisso — respondemos o mais rápido possível.
-            </p>
+            <p className="pf-lead">{t.home.contactLead}</p>
 
             <ul className="pf-contact-points">
-              <li>
-                <span className="pf-point-check" aria-hidden="true">
-                  <Check size={15} />
-                </span>
-                Diagnóstico gratuito
-              </li>
-              <li>
-                <span className="pf-point-check" aria-hidden="true">
-                  <Check size={15} />
-                </span>
-                Orçamento fechado, sem surpresas
-              </li>
-              <li>
-                <span className="pf-point-check" aria-hidden="true">
-                  <Check size={15} />
-                </span>
-                Sem compromisso
-              </li>
+              {t.home.contactPoints.map((point) => (
+                <li key={point}>
+                  <span className="pf-point-check" aria-hidden="true">
+                    <Check size={15} />
+                  </span>
+                  {point}
+                </li>
+              ))}
             </ul>
 
             <div className="pf-contact-direct">
-              <a className="pf-mail-link" href="mailto:geral@pontofinal.site">
-                geral@pontofinal.site
+              <a className="pf-mail-link" href={`mailto:${t.common.email}`}>
+                {t.common.email}
                 <ArrowUpRight size={26} />
               </a>
-              <p>Leiria, Portugal · a trabalhar em todo o país</p>
+              <p>{t.home.locationNote}</p>
             </div>
           </div>
 

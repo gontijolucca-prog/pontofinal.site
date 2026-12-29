@@ -1,4 +1,6 @@
 import { useCycle } from '../hooks/useMotion';
+import { AI_SHORT } from '../i18n/types';
+import { useI18n } from '../i18n';
 import { Asterisk, Check } from './Icons';
 
 /* ---------------- Card A: fluxo de automação ---------------- */
@@ -20,6 +22,10 @@ const FLOW_PATHS_MOBILE = [
 ];
 
 export function FlowVisual() {
+  const { t, lang } = useI18n();
+  const f = t.visuals.flow;
+  const ai = AI_SHORT[lang];
+
   return (
     <div className="pf-visual pf-flow" aria-hidden="true">
       {/* diagrama compacto para telemóvel (texto maior e legível) */}
@@ -39,22 +45,22 @@ export function FlowVisual() {
         ))}
 
         <rect className="pf-flow-pill" x="0" y="0" width="118" height="44" rx="22" />
-        <text className="pf-flow-label" x="59" y="28" textAnchor="middle">Email</text>
+        <text className="pf-flow-label" x="59" y="28" textAnchor="middle">{f.email}</text>
 
         <rect className="pf-flow-pill" x="130" y="0" width="136" height="44" rx="22" />
-        <text className="pf-flow-label" x="198" y="28" textAnchor="middle">Formulário</text>
+        <text className="pf-flow-label" x="198" y="28" textAnchor="middle">{f.form}</text>
 
         <rect x="138" y="72" width="84" height="64" rx="20" fill="#E5240B" />
-        <text className="pf-flow-ia" x="180" y="112" textAnchor="middle">IA</text>
+        <text className="pf-flow-ia" x="180" y="112" textAnchor="middle">{ai}</text>
 
         <rect className="pf-flow-pill" x="0" y="192" width="112" height="44" rx="22" />
-        <text className="pf-flow-label" x="56" y="220" textAnchor="middle">WhatsApp</text>
+        <text className="pf-flow-label" x="56" y="220" textAnchor="middle">{f.whatsapp}</text>
 
         <rect className="pf-flow-pill" x="122" y="192" width="98" height="44" rx="22" />
-        <text className="pf-flow-label" x="171" y="220" textAnchor="middle">CRM</text>
+        <text className="pf-flow-label" x="171" y="220" textAnchor="middle">{f.crm}</text>
 
         <rect className="pf-flow-pill" x="230" y="192" width="130" height="44" rx="22" />
-        <text className="pf-flow-label" x="295" y="220" textAnchor="middle">Relatório</text>
+        <text className="pf-flow-label" x="295" y="220" textAnchor="middle">{f.report}</text>
       </svg>
 
       <svg className="pf-flow-d" viewBox="0 0 560 216" fill="none">
@@ -74,22 +80,22 @@ export function FlowVisual() {
         ))}
 
         <rect className="pf-flow-pill" x="0" y="34" width="124" height="44" rx="22" />
-        <text className="pf-flow-label" x="62" y="62" textAnchor="middle">Email</text>
+        <text className="pf-flow-label" x="62" y="62" textAnchor="middle">{f.email}</text>
 
         <rect className="pf-flow-pill" x="0" y="138" width="124" height="44" rx="22" />
-        <text className="pf-flow-label" x="62" y="166" textAnchor="middle">Formulário</text>
+        <text className="pf-flow-label" x="62" y="166" textAnchor="middle">{f.form}</text>
 
         <rect x="228" y="70" width="104" height="76" rx="22" fill="#E5240B" />
-        <text className="pf-flow-ia" x="280" y="117" textAnchor="middle">IA</text>
+        <text className="pf-flow-ia" x="280" y="117" textAnchor="middle">{ai}</text>
 
         <rect className="pf-flow-pill" x="436" y="6" width="124" height="44" rx="22" />
-        <text className="pf-flow-label" x="498" y="34" textAnchor="middle">WhatsApp</text>
+        <text className="pf-flow-label" x="498" y="34" textAnchor="middle">{f.whatsapp}</text>
 
         <rect className="pf-flow-pill" x="436" y="86" width="124" height="44" rx="22" />
-        <text className="pf-flow-label" x="498" y="114" textAnchor="middle">CRM</text>
+        <text className="pf-flow-label" x="498" y="114" textAnchor="middle">{f.crm}</text>
 
         <rect className="pf-flow-pill" x="436" y="166" width="124" height="44" rx="22" />
-        <text className="pf-flow-label" x="498" y="194" textAnchor="middle">Relatório</text>
+        <text className="pf-flow-label" x="498" y="194" textAnchor="middle">{f.report}</text>
       </svg>
     </div>
   );
@@ -97,23 +103,18 @@ export function FlowVisual() {
 
 /* ---------------- Card B: agente de IA a responder ---------------- */
 
-const AGENT_MESSAGES: { from: 'user' | 'agent'; text: string }[] = [
-  { from: 'user', text: 'Têm vaga para amanhã às 10h?' },
-  { from: 'agent', text: 'Temos sim! Queres que reserve?' },
-  { from: 'user', text: 'Sim, por favor.' },
-  { from: 'agent', text: 'Reservado. Até amanhã às 10h!' },
-];
-
 export function AgentVisual() {
-  const step = useCycle(AGENT_MESSAGES.length + 1, 1300, 2800);
+  const { t } = useI18n();
+  const messages = t.visuals.chat;
+  const step = useCycle(messages.length + 1, 1300, 2800);
   const visible = step >= 4 ? 4 : step === 3 ? 3 : step === 2 ? 2 : 1;
   const typing = step === 1 || step === 3;
 
   return (
     <div className="pf-visual pf-agent" aria-hidden="true">
-      {AGENT_MESSAGES.slice(0, visible).map((m, i) => (
-        <div key={m.text} className={`pf-bubble is-${m.from} ${i === visible - 1 ? 'is-new' : ''}`}>
-          {m.text}
+      {messages.slice(0, visible).map((text, i) => (
+        <div key={text} className={`pf-bubble is-${i % 2 === 0 ? 'user' : 'agent'} ${i === visible - 1 ? 'is-new' : ''}`}>
+          {text}
         </div>
       ))}
       {typing && (
@@ -131,10 +132,10 @@ export function AgentVisual() {
 
 /* ---------------- Card C: site com páginas a alternar ---------------- */
 
-const SITE_TABS = ['Início', 'Serviços', 'Contactos'];
-
 export function SiteVisual() {
-  const tab = useCycle(SITE_TABS.length, 2800, 500);
+  const { t } = useI18n();
+  const tabs = t.visuals.site.tabs;
+  const tab = useCycle(tabs.length, 2800, 500);
 
   return (
     <div className="pf-visual pf-browser" aria-hidden="true">
@@ -144,12 +145,12 @@ export function SiteVisual() {
           <i />
           <i />
         </span>
-        <span className="pf-browser-url">oficina-joao.pt</span>
+        <span className="pf-browser-url">{t.visuals.site.url}</span>
       </div>
       <div className="pf-browser-tabs">
-        {SITE_TABS.map((t, i) => (
-          <span key={t} className={`pf-browser-tab ${i === tab ? 'is-on' : ''}`}>
-            {t}
+        {tabs.map((label, i) => (
+          <span key={label} className={`pf-browser-tab ${i === tab ? 'is-on' : ''}`}>
+            {label}
           </span>
         ))}
       </div>
@@ -197,6 +198,7 @@ export function SiteVisual() {
 /* ---------------- Card D: landing page a converter ---------------- */
 
 export function LandingVisual() {
+  const { t } = useI18n();
   const step = useCycle(3, 1500, 2500); // 0 repouso · 1 a clicar · 2 convertido
 
   return (
@@ -210,10 +212,10 @@ export function LandingVisual() {
           <span className={`pf-lp-cta ${step === 1 ? 'is-pressing' : ''} ${step === 2 ? 'is-done' : ''}`}>
             {step === 2 ? (
               <>
-                <Check size={15} /> Pedido enviado
+                <Check size={15} /> {t.visuals.landing.done}
               </>
             ) : (
-              'Quero saber mais'
+              t.visuals.landing.cta
             )}
           </span>
           {step === 2 && (

@@ -3,6 +3,7 @@ import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
+import { LanguageProvider, useI18n } from './i18n';
 
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const Terms = lazy(() => import('./pages/Terms'));
@@ -14,11 +15,14 @@ const MapaConteudos = lazy(() => import('./pages/MapaConteudos'));
 const CRM = lazy(() => import('./pages/CRM'));
 const PortfolioLucca = lazy(() => import('./pages/PortfolioLucca'));
 const Inbox = lazy(() => import('./pages/Inbox'));
+const Agentes = lazy(() => import('./pages/Agentes'));
+const Leads = lazy(() => import('./pages/Leads'));
 
 function RouteFallback() {
+  const { t } = useI18n();
   return (
     <div className="flex items-center justify-center min-h-[50vh]">
-      <div className="animate-pulse text-sm text-neutral-500">A carregar…</div>
+      <div className="animate-pulse text-sm text-neutral-500">{t.common.loading}</div>
     </div>
   );
 }
@@ -31,7 +35,8 @@ function Layout() {
     || location.pathname === '/mapa-conteudos'
     || location.pathname === '/crm'
     || location.pathname === '/portfolio/lucca'
-    || location.pathname === '/inbox';
+    || location.pathname === '/inbox'
+    || location.pathname === '/leads';
 
   useEffect(() => {
     document.body.classList.toggle('pf-public', !isFullPage);
@@ -59,6 +64,8 @@ function Layout() {
             <Route path="/crm" element={<CRM />} />
             <Route path="/portfolio/lucca" element={<PortfolioLucca />} />
             <Route path="/inbox" element={<Inbox />} />
+            <Route path="/agentes" element={<Agentes />} />
+            <Route path="/leads" element={<Leads />} />
           </Routes>
         </Suspense>
       </div>
@@ -69,8 +76,10 @@ function Layout() {
 
 export default function App() {
   return (
-    <HashRouter>
-      <Layout />
-    </HashRouter>
+    <LanguageProvider>
+      <HashRouter>
+        <Layout />
+      </HashRouter>
+    </LanguageProvider>
   );
 }

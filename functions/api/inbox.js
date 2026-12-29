@@ -135,6 +135,7 @@ export async function onRequestPost(context) {
       contacto_metodo: fields.contacto_metodo || "",
       contacto_valor: fields.contacto_valor || fields.telefone || "",
       descricao: fields.descricao || "",
+      agente_interesse: fields.agente_interesse || "",
     });
   }
 

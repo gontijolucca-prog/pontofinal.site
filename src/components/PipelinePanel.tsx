@@ -1,21 +1,18 @@
 import { useEffect, useRef } from 'react';
 import { useCycle, usePrefersReducedMotion } from '../hooks/useMotion';
+import { useI18n } from '../i18n';
 import { Asterisk, Check } from './Icons';
 
-const STEPS = [
-  'Pedido novo no site',
-  'A IA responde e pergunta',
-  'Cliente qualificado',
-  'Reunião marcada',
-];
 const INTERVAL = 2300;
 
 export default function PipelinePanel() {
+  const { t } = useI18n();
+  const p = t.pipeline;
   const reduced = usePrefersReducedMotion();
   // 0..3 = passo ativo; 4 = tudo concluído (pausa antes de recomeçar)
-  const step = useCycle(STEPS.length + 1, INTERVAL, 2300);
-  const done = step >= STEPS.length;
-  const previewIdx = done ? STEPS.length - 1 : step;
+  const step = useCycle(p.steps.length + 1, INTERVAL, 2300);
+  const done = step >= p.steps.length;
+  const previewIdx = done ? p.steps.length - 1 : step;
   const panelRef = useRef<HTMLDivElement>(null);
 
   // Tilt suave com o rato (desktop, sem movimento reduzido)
@@ -51,7 +48,7 @@ export default function PipelinePanel() {
           <circle cx="70" cy="70" r="68" fill="#E5240B" />
           <text className="pf-badge-text">
             <textPath href="#pf-badge-circle" startOffset="0">
-              AUTOMAÇÕES · AGENTES · SITES ·
+              {p.badge}
             </textPath>
           </text>
         </svg>
@@ -61,19 +58,15 @@ export default function PipelinePanel() {
       </div>
 
       <div className="pf-tilt" ref={panelRef}>
-        <div
-          className="pf-panel"
-          role="img"
-          aria-label="Exemplo de uma automação a trabalhar: entra um pedido no site, a IA responde, o cliente fica qualificado e a reunião é marcada."
-        >
+        <div className="pf-panel" role="img" aria-label={p.aria}>
           <div className="pf-panel-top">
             <span className="pf-live">
-              <i aria-hidden="true" /> A trabalhar por ti
+              <i aria-hidden="true" /> {p.live}
             </span>
           </div>
 
           <ol className="pf-steps">
-            {STEPS.map((label, i) => {
+            {p.steps.map((label, i) => {
               const state = done || i < step ? 'done' : i === step ? 'active' : 'todo';
               return (
                 <li key={label} className={`pf-step is-${state}`}>
@@ -93,11 +86,11 @@ export default function PipelinePanel() {
               <div className="pf-msg-head">
                 <span className="pf-avatar pf-avatar-visitor">A</span>
                 <div className="pf-msg-who">
-                  <strong>Ana Martins</strong>
-                  <span>Pedido pelo site</span>
+                  <strong>{p.m1Who}</strong>
+                  <span>{p.m1From}</span>
                 </div>
               </div>
-              <p className="pf-msg-text">«Olá! Queria um orçamento para pintar um apartamento T2.»</p>
+              <p className="pf-msg-text">{p.m1Text}</p>
             </div>
 
             {/* 2 — resposta da IA */}
@@ -107,11 +100,11 @@ export default function PipelinePanel() {
                   <Asterisk size={13} />
                 </span>
                 <div className="pf-msg-who">
-                  <strong>Assistente IA</strong>
-                  <span>A responder agora</span>
+                  <strong>{p.aiName}</strong>
+                  <span>{p.aiStatus}</span>
                 </div>
               </div>
-              <p className="pf-msg-text">«Claro, Ana! Em que zona é e para quando precisas?»</p>
+              <p className="pf-msg-text">{p.aiText}</p>
               <span className="pf-typing" aria-hidden="true">
                 <i />
                 <i />
@@ -122,21 +115,21 @@ export default function PipelinePanel() {
             {/* 3 — qualificado */}
             <div className={`pf-preview-card ${previewIdx === 2 ? 'is-on' : ''}`}>
               <div className="pf-record-top">
-                <strong>Ana Martins</strong>
-                <span className="pf-pill-ok">Qualificado</span>
+                <strong>{p.recName}</strong>
+                <span className="pf-pill-ok">{p.qualified}</span>
               </div>
               <dl className="pf-record-grid">
                 <div>
-                  <dt>Serviço</dt>
-                  <dd>Pintura · T2</dd>
+                  <dt>{p.recServiceLabel}</dt>
+                  <dd>{p.recService}</dd>
                 </div>
                 <div>
-                  <dt>Zona</dt>
-                  <dd>Leiria</dd>
+                  <dt>{p.recZoneLabel}</dt>
+                  <dd>{p.recZone}</dd>
                 </div>
                 <div>
-                  <dt>Quando</dt>
-                  <dd>Este mês</dd>
+                  <dt>{p.recWhenLabel}</dt>
+                  <dd>{p.recWhen}</dd>
                 </div>
               </dl>
             </div>
@@ -146,9 +139,9 @@ export default function PipelinePanel() {
               <div className="pf-event">
                 <span className="pf-event-bar" aria-hidden="true" />
                 <div className="pf-event-body">
-                  <strong>Visita marcada</strong>
-                  <p>Quinta-feira · 10:30</p>
-                  <span>Ana Martins · Pintura T2</span>
+                  <strong>{p.eventTitle}</strong>
+                  <p>{p.eventWhen}</p>
+                  <span>{p.eventWho}</span>
                 </div>
                 <span className="pf-event-check" aria-hidden="true">
                   <Check size={16} />

@@ -12,3 +12,6 @@ public/.claude/
 
 # graphify knowledge graph (rebuilds on commit via .git/hooks/post-commit)
 graphify-out/
+
+# local Cloudflare dev state
+.wrangler/

@@ -1,20 +1,21 @@
 import { FormEvent, useState } from 'react';
 import { addDoc, collection } from 'firebase/firestore';
 import { db } from '../firebase';
+import { useI18n } from '../i18n';
 import { ArrowRight } from './Icons';
 
-const SERVICES = [
-  { value: 'automacoes-ia', label: 'Automações com IA' },
-  { value: 'agente-ia', label: 'Agentes de IA' },
-  { value: 'site', label: 'Site' },
-  { value: 'landing-page', label: 'Landing page' },
-  { value: 'indeciso', label: 'Ainda não sei' },
-];
+// Valores gravados no Firestore — os rótulos vêm do dicionário de cada idioma.
+const SERVICE_VALUES = ['automacoes-ia', 'agente-ia', 'site', 'landing-page', 'indeciso'] as const;
 
 type Status = 'idle' | 'sending' | 'error' | 'success';
 type Method = 'telefone' | 'email';
 
 export default function ContactForm() {
+  const { t } = useI18n();
+  const f = t.form;
+  const c = t.contactForm;
+  const serviceLabels = [c.svcAutomations, c.svcAgent, c.svcSite, c.svcLanding, c.svcUnsure];
+
   const [status, setStatus] = useState<Status>('idle');
   const [plan, setPlan] = useState('indeciso');
   const [method, setMethod] = useState<Method>('telefone');
@@ -54,8 +55,8 @@ export default function ContactForm() {
             <path className="pf-done-path" d="M14 27l8 8 16-18" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
-        <h3>Recebemos o teu pedido.</h3>
-        <p>Entramos em contacto o mais rápido possível. Obrigado!</p>
+        <h3>{c.successTitle}</h3>
+        <p>{c.successText}</p>
         <button
           type="button"
           className="pf-btn pf-btn-ghost"
@@ -66,7 +67,7 @@ export default function ContactForm() {
             setFormKey((k) => k + 1);
           }}
         >
-          Enviar outro pedido
+          {c.reset}
         </button>
       </div>
     );
@@ -77,43 +78,43 @@ export default function ContactForm() {
       <input type="hidden" name="plano_interesse" value={plan} readOnly />
 
       <fieldset className="pf-field pf-field-chips">
-        <legend>O que precisas?</legend>
+        <legend>{c.legend}</legend>
         <div className="pf-chips">
-          {SERVICES.map((s) => (
+          {SERVICE_VALUES.map((value, i) => (
             <button
-              key={s.value}
+              key={value}
               type="button"
-              className={`pf-chip ${plan === s.value ? 'is-on' : ''}`}
-              aria-pressed={plan === s.value}
-              onClick={() => setPlan(s.value)}
+              className={`pf-chip ${plan === value ? 'is-on' : ''}`}
+              aria-pressed={plan === value}
+              onClick={() => setPlan(value)}
             >
-              {s.label}
+              {serviceLabels[i]}
             </button>
           ))}
         </div>
       </fieldset>
 
       <div className="pf-field">
-        <label htmlFor="pf-nome">Nome e empresa</label>
-        <input id="pf-nome" name="nome_empresa" type="text" className="pf-input" placeholder="Ex.: Ana Martins — Oficina Martins" autoComplete="name" required />
+        <label htmlFor="pf-nome">{f.nameLabel}</label>
+        <input id="pf-nome" name="nome_empresa" type="text" className="pf-input" placeholder={f.namePlaceholder} autoComplete="name" required />
       </div>
 
       <div className="pf-field">
         <span className="pf-label" id="pf-metodo-label">
-          Como preferes ser contactado?
+          {f.methodLabel}
         </span>
         <div className="pf-seg" role="radiogroup" aria-labelledby="pf-metodo-label">
           {(['telefone', 'email'] as const).map((m) => (
             <label key={m} className={`pf-seg-opt ${method === m ? 'is-on' : ''}`}>
               <input type="radio" name="contacto_metodo" value={m} checked={method === m} onChange={() => setMethod(m)} />
-              <span>{m === 'telefone' ? 'Telefone' : 'E-mail'}</span>
+              <span>{m === 'telefone' ? f.phone : f.email}</span>
             </label>
           ))}
         </div>
         {method === 'telefone' ? (
           <>
             <label htmlFor="pf-contacto" className="pf-sr-only">
-              Telefone ou WhatsApp
+              {f.phoneSr}
             </label>
             <input
               key="tel"
@@ -121,7 +122,7 @@ export default function ContactForm() {
               name="contacto_valor"
               type="tel"
               className="pf-input"
-              placeholder="Ex.: 912 345 678"
+              placeholder={f.phonePlaceholder}
               autoComplete="tel"
               required
             />
@@ -129,7 +130,7 @@ export default function ContactForm() {
         ) : (
           <>
             <label htmlFor="pf-contacto" className="pf-sr-only">
-              E-mail
+              {f.emailSr}
             </label>
             <input
               key="email"
@@ -137,7 +138,7 @@ export default function ContactForm() {
               name="contacto_valor"
               type="email"
               className="pf-input"
-              placeholder="Ex.: ana@empresa.pt"
+              placeholder={f.emailPlaceholder}
               autoComplete="email"
               required
             />
@@ -146,13 +147,13 @@ export default function ContactForm() {
       </div>
 
       <div className="pf-field">
-        <label htmlFor="pf-descricao">O que te tira mais tempo?</label>
+        <label htmlFor="pf-descricao">{c.descLabel}</label>
         <textarea
           id="pf-descricao"
           name="descricao"
           className="pf-input pf-textarea"
           rows={4}
-          placeholder="Ex.: respondo às mesmas perguntas por WhatsApp todo o dia e passo os dados para o Excel à mão."
+          placeholder={c.descPlaceholder}
         />
       </div>
 
@@ -161,12 +162,12 @@ export default function ContactForm() {
 
       {status === 'error' && (
         <p className="pf-form-error" role="alert">
-          Não foi possível enviar o formulário. Tenta novamente ou escreve para geral@pontofinal.site.
+          {f.error}
         </p>
       )}
 
       <button type="submit" className="pf-btn pf-btn-red pf-btn-lg pf-form-submit" disabled={status === 'sending'}>
-        {status === 'sending' ? 'A enviar…' : 'Pedir diagnóstico gratuito'}
+        {status === 'sending' ? f.sending : c.submit}
         {status !== 'sending' && <ArrowRight size={19} />}
       </button>
     </form>

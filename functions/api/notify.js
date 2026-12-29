@@ -47,6 +47,8 @@ export async function onRequestPost(context) {
   const metodo = data.contacto_metodo || "â€”";
   const contacto = data.contacto_valor || "â€”";
   const descricao = data.descricao || "â€”";
+  const oneLine = (v, max) => String(v ?? "").replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+  const agente = oneLine(data.agente_interesse, 120);
   const quando = new Date().toLocaleString("pt-PT", { timeZone: "Europe/Lisbon" });
 
   const html = `
@@ -57,6 +59,7 @@ export async function onRequestPost(context) {
         <tr><td style="padding:8px 0;font-weight:bold;width:140px">Nome / Empresa</td><td style="padding:8px 0">${esc(nome)}</td></tr>
         <tr><td style="padding:8px 0;font-weight:bold">Contacto (${esc(metodo)})</td><td style="padding:8px 0">${esc(contacto)}</td></tr>
         <tr><td style="padding:8px 0;font-weight:bold">Interesse</td><td style="padding:8px 0">${esc(plano)}</td></tr>
+        ${agente ? `<tr><td style="padding:8px 0;font-weight:bold">Agente</td><td style="padding:8px 0">${esc(agente)}</td></tr>` : ""}
         <tr><td style="padding:8px 0;font-weight:bold;vertical-align:top">Projeto</td><td style="padding:8px 0">${esc(descricao)}</td></tr>
       </table>
       <p style="margin-top:20px"><a href="https://pontofinal.site/#/inbox" style="background:#FF2A2A;color:#fff;padding:10px 18px;text-decoration:none;font-weight:bold">Ver no back office</a></p>
@@ -67,6 +70,7 @@ export async function onRequestPost(context) {
     `Nome/Empresa: ${nome}\n` +
     `Contacto (${metodo}): ${contacto}\n` +
     `Interesse: ${plano}\n` +
+    (agente ? `Agente: ${agente}\n` : "") +
     `Projeto: ${descricao}\n\n` +
     `Back office: https://pontofinal.site/#/inbox`;
 
@@ -83,7 +87,7 @@ export async function onRequestPost(context) {
       body: JSON.stringify({
         from,
         to: [to],
-        subject: `Novo pedido: ${nome}`,
+        subject: `Novo pedido: ${oneLine(nome, 120)}${agente ? ` (${agente})` : ""}`,
         html,
         text,
         ...(replyTo ? { reply_to: replyTo } : {}),

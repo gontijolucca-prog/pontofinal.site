@@ -1,7 +1,11 @@
 import { useEffect } from 'react';
 
-/** Liga o reveal on-scroll a todos os elementos [data-reveal] montados na página. */
-export function useReveal() {
+/**
+ * Liga o reveal on-scroll a todos os elementos [data-reveal] montados na página.
+ * Passa chaves primitivas (ex.: idioma, se os dados já chegaram) para voltar a ligar
+ * o observer quando o conteúdo é montado mais tarde.
+ */
+export function useReveal(...keys: (string | number | boolean)[]) {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
     if (!('IntersectionObserver' in window)) {
@@ -24,7 +28,10 @@ export function useReveal() {
       },
       { threshold: 0.1, rootMargin: '0px 0px -6% 0px' },
     );
-    els.forEach((el) => io.observe(el));
+    els.forEach((el) => {
+      if (!el.classList.contains('is-in')) io.observe(el);
+    });
     return () => io.disconnect();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, keys);
 }

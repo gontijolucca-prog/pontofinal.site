@@ -108,3 +108,7 @@
 /api/*
   Cache-Control: no-store, no-cache, must-revalidate
   Pragma: no-cache
+
+# Ficheiros de leads (seed OSM) - nunca indexar. A pagina /#/leads usa meta robots dinamica.
+/leads/*
+  X-Robots-Tag: noindex, nofollow

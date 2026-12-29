@@ -1,25 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePrefersReducedMotion } from '../hooks/useMotion';
+import { useI18n } from '../i18n';
 import { Check } from './Icons';
 
-const ITEMS = {
-  antes: [
-    'Respondes às mesmas perguntas todo o dia.',
-    'Coplas dados entre o email, o Excel e o CRM.',
-    'Os pedidos esperam horas por uma resposta.',
-    'Relatórios e propostas levam uma tarde inteira.',
-  ],
-  depois: [
-    'A IA responde em segundos, a qualquer hora.',
-    'Os dados entram sozinhos onde precisam de estar.',
-    'Cada pedido é respondido e encaminhado na hora.',
-    'Relatórios e propostas saem prontos, sem tocares num dedo.',
-  ],
-} as const;
-
-type Mode = keyof typeof ITEMS;
+type Mode = 'antes' | 'depois';
 
 export default function BeforeAfter() {
+  const { t } = useI18n();
   const [mode, setMode] = useState<Mode>('antes');
   const reduced = usePrefersReducedMotion();
   const picked = useRef(false);
@@ -56,15 +43,17 @@ export default function BeforeAfter() {
     setMode(m);
   };
 
+  const items = mode === 'antes' ? t.compare.beforeItems : t.compare.afterItems;
+
   return (
     <div className="pf-compare" ref={rootRef} data-reveal="scale">
       <div className="pf-compare-head">
         <h2 className="pf-h2">
-          Antes perdias horas.
+          {t.compare.title1}
           <br />
-          Agora é automático.
+          {t.compare.title2}
         </h2>
-        <div className="pf-switch" role="group" aria-label="Comparar antes e depois da automação">
+        <div className="pf-switch" role="group" aria-label={t.compare.groupLabel}>
           <span className="pf-switch-thumb" data-mode={mode} aria-hidden="true" />
           <button
             type="button"
@@ -73,7 +62,7 @@ export default function BeforeAfter() {
             className={`pf-switch-btn ${mode === 'antes' ? 'is-on' : ''}`}
             onClick={() => pick('antes')}
           >
-            Antes
+            {t.compare.before}
           </button>
           <button
             type="button"
@@ -82,13 +71,13 @@ export default function BeforeAfter() {
             className={`pf-switch-btn ${mode === 'depois' ? 'is-on' : ''}`}
             onClick={() => pick('depois')}
           >
-            Depois
+            {t.compare.after}
           </button>
         </div>
       </div>
 
       <ul className="pf-compare-list" key={mode} id="pf-compare-panel">
-        {ITEMS[mode].map((text, i) => (
+        {items.map((text, i) => (
           <li key={text} style={{ ['--i' as string]: i }}>
             <span className="pf-compare-idx">{String(i + 1).padStart(2, '0')}</span>
             <p>{text}</p>

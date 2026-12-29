@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /inbox
+Disallow: /leads
 
 Sitemap: https://pontofinal.site/sitemap.xml
