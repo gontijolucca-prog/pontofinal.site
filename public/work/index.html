@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Selected work — PontoFinal.site</title>
+<meta name="description" content="Real projects built by Lucca Gontijo / PontoFinal.site: a five-language AI-agent catalogue, an accounting platform, OCR apps for vehicle documents and a stock catalogue that replaced a spreadsheet. Every screenshot is from the live product." />
+<meta name="robots" content="index,follow" />
+<meta property="og:title" content="Selected work — PontoFinal.site" />
+<meta property="og:description" content="Four real products: multilingual AI-agent catalogue, accounting platform, OCR for vehicle documents, stock catalogue." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #f2eee5;
+    --card: #fbf8f1;
+    --ink: #111310;
+    --muted: #6c675e;
+    --line: rgba(17, 19, 16, 0.14);
+    --line-strong: rgba(17, 19, 16, 0.34);
+    --accent: #ff4a1c;
+    --accent-ink: #9e2400;
+    --green: #1f6b3a;
+    --font-display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+    --font-serif: "Instrument Serif", Georgia, serif;
+    --font-body: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+    --font-mono: "IBM Plex Mono", "Consolas", monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --max: 1220px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 620px at 82% -8%, rgba(255, 74, 28, 0.13), transparent 62%),
+      radial-gradient(900px 520px at -6% 32%, rgba(31, 107, 58, 0.07), transparent 60%),
+      var(--paper);
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  .dots {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(17, 19, 16, 0.16) 1px, transparent 1.3px);
+    background-size: 24px 24px;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.25) 34%, transparent 62%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.25) 34%, transparent 62%);
+  }
+  .wrap { position: relative; z-index: 1; width: min(var(--max), 92vw); margin-inline: auto; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  /* ---------- top bar ---------- */
+  header.top {
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    padding: 26px 0 18px; border-bottom: 1px solid var(--line);
+  }
+  .brand { font-family: var(--font-display); font-weight: 800; font-size: 19px; letter-spacing: -0.02em; text-decoration: none; }
+  .brand span { color: var(--accent); }
+  .brand em { font-family: var(--font-mono); font-style: normal; font-weight: 400; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-left: 10px; }
+  nav.top-nav { display: flex; gap: 22px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  nav.top-nav a { text-decoration: none; color: var(--muted); transition: color .2s var(--ease); }
+  nav.top-nav a:hover { color: var(--ink); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em;
+    background: var(--ink); color: #fff; padding: 9px 15px; border-radius: 999px;
+    transition: transform .2s var(--ease), background .2s var(--ease);
+  }
+  .pill:hover { background: var(--accent); transform: translateY(-1px); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #39d353; display: inline-block; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: clamp(48px, 8vw, 112px) 0 clamp(34px, 5vw, 64px); }
+  .kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 12px; margin: 0 0 26px; }
+  .kicker::before { content: ""; width: 34px; height: 1px; background: var(--ink); }
+  h1 {
+    font-family: var(--font-display); font-weight: 800; font-size: clamp(46px, 8.6vw, 124px);
+    line-height: 0.93; letter-spacing: -0.045em; margin: 0; max-width: 15ch;
+  }
+  h1 em { font-family: var(--font-serif); font-weight: 400; font-style: italic; letter-spacing: -0.02em; color: var(--accent); }
+  .hero-foot { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 30px 56px; align-items: end; margin-top: clamp(28px, 4vw, 46px); }
+  .hero-foot p { margin: 0; font-size: clamp(18px, 1.7vw, 22px); max-width: 46ch; color: #2a2c27; }
+  .hero-foot p strong { font-weight: 500; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 10px 14px; justify-content: flex-end; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    font-weight: 500; font-size: 15px; padding: 13px 20px; border-radius: 999px;
+    border: 1px solid var(--ink); background: transparent; color: var(--ink);
+    transition: background .2s var(--ease), color .2s var(--ease), transform .2s var(--ease);
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.solid { background: var(--ink); color: #fff; }
+  .btn.solid:hover { background: var(--accent); border-color: var(--accent); }
+  .btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.accent:hover { background: var(--ink); border-color: var(--ink); }
+
+  /* ---------- stats strip ---------- */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
+    margin: clamp(26px, 4vw, 44px) 0 0;
+  }
+  .stat { padding: 22px 20px 20px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 4vw, 52px); letter-spacing: -0.04em; line-height: 1; }
+  .stat span { display: block; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
+
+  /* ---------- case ---------- */
+  .case { padding: clamp(64px, 9vw, 130px) 0 clamp(40px, 6vw, 84px); border-bottom: 1px solid var(--line-strong); scroll-margin-top: 10px; }
+  .case-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 56px; align-items: end; margin-bottom: clamp(26px, 4vw, 44px); }
+  .case-num { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; margin-bottom: 16px; }
+  .case-num b { color: var(--accent); font-weight: 500; font-size: 13px; }
+  .case h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 5.2vw, 72px); line-height: 0.98; letter-spacing: -0.04em; margin: 0; max-width: 16ch; }
+  .case-lede { margin: 0; font-size: clamp(17px, 1.5vw, 20px); color: #2a2c27; max-width: 48ch; padding-bottom: 6px; }
+  .case-body { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 30px clamp(28px, 5vw, 68px); align-items: start; }
+  .case-text h3 { font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+  .case-text p { margin: 0 0 26px; max-width: 46ch; }
+  .case-text ul { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 11px; }
+  .case-text li { position: relative; padding-left: 22px; max-width: 48ch; }
+  .case-text li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 9px; height: 9px; background: var(--accent); }
+  .case-text li strong { font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+  .tags li { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 11px; color: #33352f; }
+  .status { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; border-top: 1px solid var(--line); padding-top: 16px; width: 100%; color: #2a2c27; }
+  .status .dot { background: var(--green); }
+  .status a { text-underline-offset: 3px; }
+
+  /* ---------- shots ---------- */
+  .shots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px 22px; min-width: 0; }
+  .case-text, .case-head > *, .hero-foot > * { min-width: 0; }
+  .shot { margin: 0; min-width: 0; }
+  .shot .frame {
+    background: var(--card); border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden;
+    box-shadow: 0 1px 0 rgba(17,19,16,0.06), 0 22px 44px -30px rgba(17,19,16,0.55);
+    transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+  }
+  .shot:hover .frame { transform: translateY(-3px); box-shadow: 0 1px 0 rgba(17,19,16,0.06), 0 34px 56px -30px rgba(17,19,16,0.55); }
+  .shot img { width: 100%; height: auto; }
+  .shot figcaption { display: flex; gap: 10px; align-items: baseline; margin-top: 10px; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+  .shot figcaption b { color: var(--accent); font-weight: 500; flex: none; }
+  .shots.main-first .shot:first-child { grid-column: 1 / -1; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .span-all { grid-column: 1 / -1; }
+  .phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; min-width: 0; }
+  .phones .shot .frame { border-radius: 18px; }
+
+  /* ---------- how I work ---------- */
+  .how { padding: clamp(56px, 7vw, 98px) 0; border-bottom: 1px solid var(--line-strong); }
+  .how h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 4vw, 54px); line-height: 1; letter-spacing: -0.035em; margin: 0 0 30px; max-width: 20ch; }
+  .how h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--accent); letter-spacing: -0.02em; }
+  .how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 40px; }
+  .how-item { border-top: 1px solid var(--line-strong); padding-top: 16px; }
+  .how-item b { display: block; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; color: var(--accent); font-weight: 500; }
+  .how-item p { margin: 0; max-width: 36ch; }
+
+  /* ---------- footer ---------- */
+  footer.cta { padding: clamp(64px, 9vw, 130px) 0 34px; }
+  footer.cta h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(40px, 7vw, 104px); line-height: 0.94; letter-spacing: -0.045em; margin: 0 0 28px; max-width: 18ch; }
+  footer.cta h2 em { font-family: var(--font-serif); font-weight: 400; font-style: italic; color: var(--accent); letter-spacing: -0.02em; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 54px; }
+  .cta-note { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.03em; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; border-top: 1px solid var(--line-strong); padding-top: 18px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.04em; color: var(--muted); }
+
+  /* ---------- reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 980px) {
+    .hero-foot { grid-template-columns: 1fr; }
+    .hero-links { justify-content: flex-start; }
+    .case-head { grid-template-columns: 1fr; }
+    .case-body { grid-template-columns: 1fr; }
+    .case-text p, .case-text li, .case-lede { max-width: 62ch; }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    nav.top-nav { display: none; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat { padding: 18px 16px; border-left: 0; border-top: 1px solid var(--line); }
+    .stat:nth-child(odd) { padding-left: 0; }
+    .stat:nth-child(even) { border-left: 1px solid var(--line); padding-left: 16px; }
+    .stat:nth-child(-n+2) { border-top: 0; }
+    .grid-2, .phones { grid-template-columns: 1fr; }
+    .how-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="dots" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="#top">PontoFinal<span>.</span>site <em>Selected work — 2026</em></a>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#pontofinal">01 PontoFinal</a>
+      <a href="#estudo360">02 Estudo 360</a>
+      <a href="#edax">03 EDAX</a>
+      <a href="#motores">04 MotoresUsados</a>
+    </nav>
+    <a class="pill" href="https://pontofinal.site/"><span class="dot"></span> pontofinal.site</a>
+  </header>
+
+  <section class="hero" id="top">
+    <p class="kicker">Real products · Live screenshots · No mockups</p>
+    <h1>Software that does the <em>boring work.</em></h1>
+    <div class="hero-foot">
+      <p>Four real projects built with <strong>OpenCode, Claude and a lot of testing in real browsers</strong>: a five-language AI-agent catalogue, an accounting platform, OCR apps for vehicle documents, and a stock catalogue that replaced a spreadsheet. <strong>Every screenshot below is from the live product.</strong></p>
+      <div class="hero-links">
+        <a class="btn solid" href="#pontofinal">See the work ↓</a>
+        <a class="btn" href="https://pontofinal.site/">Visit pontofinal.site ↗</a>
+      </div>
+    </div>
+    <div class="stats" role="list" aria-label="Key numbers">
+      <div class="stat" role="listitem"><b>5</b><span>languages live</span></div>
+      <div class="stat" role="listitem"><b>40</b><span>AI agents in the catalogue</span></div>
+      <div class="stat" role="listitem"><b>2,051</b><span>business leads in the private database</span></div>
+      <div class="stat" role="listitem"><b>1,166</b><span>vehicle ads checked in the EDAX audit</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 01 PONTOFINAL ================= -->
+  <article class="case reveal" id="pontofinal">
+    <div class="case-head">
+      <div>
+        <div class="case-num"><b>01</b> <span>Own product · 2026</span> <span>Live at pontofinal.site</span></div>
+        <h2>PontoFinal.site — AI automation that speaks five languages</h2>
+      </div>
+      <p class="case-lede">One website that explains custom AI automation for small businesses in five languages, shows 40 ready-made agents, and lets a visitor ask for an assessment of their own case.</p>
+    </div>
+    <div class="case-body">
+      <div class="case-text">
+        <h3>The problem</h3>
+        <p>Small companies hear “AI automation” and picture something complicated and expensive. PontoFinal.site had to explain, in plain words, what AI agents, automations and websites can do for an ordinary business — for buyers who may not read Portuguese, with one place for its owner to manage new prospects.</p>
+        <h3>What was built</h3>
+        <ul>
+          <li><strong>A multilingual single-page site</strong> in Portuguese, English, German, French and Spanish. Language comes from the link, the switcher, a saved choice, the browser language or the visitor’s country.</li>
+          <li><strong>An agent catalogue: 40 agents, 17 sectors.</strong> Search by sector or problem, filter with sector chips, and see an animated demo on each card.</li>
+          <li><strong>An assessment request on every card.</strong> The form opens already tagged with the chosen agent; the visitor picks phone, email or phone/WhatsApp.</li>
+          <li><strong>A password-protected Leads page</strong> with 2,051 public OpenStreetMap business listings from Portugal, the Netherlands, Sweden, Austria and Belgium: 406 with email, 823 with website, 682 with phone.</li>
+          <li><strong>Lead generator and work list:</strong> pick any of 87 countries and 24 sectors, or “Scan Europe” (12 countries, up to 250 leads each); filter, sort, statuses and notes, copy emails, CSV export, email templates in PT and EN.</li>
+        </ul>
+        <h3>Result</h3>
+        <p>Live at <a href="https://pontofinal.site/" rel="noopener">pontofinal.site</a>. On the live site we checked that PT, EN, DE, FR and ES each render in their own language; that the EN and DE catalogues each show 40 cards and 40 animated demos; that the assessment modal opens with the right agent; and that the mobile catalogue at 390 px has no horizontal overflow. On capture day the Leads page showed 2,051 leads. No revenue or client figures are claimed.</p>
+        <ul class="tags"><li>React + Vite</li><li>Cloudflare Pages</li><li>Edge API</li><li>i18n × 5</li><li>OpenStreetMap / Overpass</li></ul>
+        <div class="status"><span class="dot"></span> Live · self-owned product</div>
+      </div>
+      <div class="shots">
+        <figure class="shot">
+          <div class="frame"><img src="img/pontofinal-home-en-hero.jpg" width="1400" height="874" alt="PontoFinal.site home page in English: headline 'The boring work gets handled by AI.'" loading="lazy" /></div>
+          <figcaption><b>01</b><span>Home page in English: “The boring work gets handled by AI.”</span></figcaption>
+        </figure>
+        <div class="grid-2">
+          <figure class="shot">
+            <div class="frame"><img src="img/pontofinal-agents-en-top.jpg" width="1400" height="874" alt="Agent catalogue in English with the animated search demo showing 40 agents." loading="lazy" /></div>
+            <figcaption><b>02</b><span>Agent catalogue, English: hero with the animated search demo.</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/pontofinal-agents-en-catalog.jpg" width="1400" height="874" alt="Catalogue grid showing search box, sector chips and the first agent cards." loading="lazy" /></div>
+            <figcaption><b>03</b><span>40 agents, 17 sectors: search, chips and animated cards.</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/pontofinal-agents-en-modal.jpg" width="1400" height="874" alt="Assessment request modal already tagged with the selected agent." loading="lazy" /></div>
+            <figcaption><b>04</b><span>Assessment request, pre-tagged with the chosen agent.</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/pontofinal-agents-de-top.jpg" width="1400" height="874" alt="The same catalogue in German." loading="lazy" /></div>
+            <figcaption><b>05</b><span>The same catalogue in German — one of five live languages.</span></figcaption>
+          </figure>
+          <figure class="shot span-all">
+            <div class="frame"><img src="img/pontofinal-leads-top.jpg" width="1400" height="874" alt="Private Leads page: headline stats and lead generator." loading="lazy" /></div>
+            <figcaption><b>06</b><span>Private Leads page: 2,051 leads, 406 with email, 823 with website, 682 with phone.</span></figcaption>
+          </figure>
+          <figure class="shot span-all">
+            <div class="frame"><img src="img/pontofinal-leads-table-blurred.jpg" width="1400" height="874" alt="Leads list and export controls; data rows are blurred on purpose." loading="lazy" /></div>
+            <figcaption><b>07</b><span>Lead list, filters and CSV export — data rows blurred on purpose.</span></figcaption>
+          </figure>
+        </div>
+        <div class="phones">
+          <figure class="shot">
+            <div class="frame"><img src="img/pontofinal-agents-en-mobile.jpg" width="390" height="844" alt="Mobile view of the English catalogue hero at 390 pixels wide." loading="lazy" /></div>
+            <figcaption><b>08</b><span>Mobile 390 px: catalogue hero.</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/pontofinal-agents-en-mobile-catalog.jpg" width="390" height="844" alt="Mobile view of the search, sector chips and first agent card." loading="lazy" /></div>
+            <figcaption><b>09</b><span>Mobile 390 px: search, chips and first card.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= 02 ESTUDO 360 ================= -->
+  <article class="case reveal" id="estudo360">
+    <div class="case-head">
+      <div>
+        <div class="case-num"><b>02</b> <span>Client platform · Accounting · 2026</span> <span>Live at estudo360.pt</span></div>
+        <h2>Estudo 360 — the whole accounting firm in one place</h2>
+      </div>
+      <p class="case-lede">Tax simulators, double-entry accounting, 26 ready-to-sign documents and an encrypted vault in one browser-based platform.</p>
+    </div>
+    <div class="case-body">
+      <div class="case-text">
+        <h3>The problem</h3>
+        <p>An accounting firm works across spreadsheets, loose folders and several tools at once. Clients keep asking for tax simulations and quick answers, and the team rebuilds the same numbers and documents by hand. Client data, deadlines and documents live in different places.</p>
+        <h3>What was built</h3>
+        <ul>
+          <li><strong>11 fiscal and management simulators</strong> — including IRS (Model 3), Previsão (Model 22), sole trader vs company, vehicles, salaries, IMT and real estate. Each shows the result together with its legal basis and assumptions.</li>
+          <li><strong>Double-entry accounting</strong> — validated, immutable entries; reversals with an audit trail; period closes and trial balance. SAF-T (PT) 1.04_01 files are validated before export.</li>
+          <li><strong>26 documents, ready to sign</strong> — one A4 page each, branded with the firm’s identity, exportable to PDF, Word, Excel or CSV.</li>
+          <li><strong>Office management</strong> — clients, obligations and deadlines, tasks, contacts, roles and permissions, plus a bin that restores deleted items.</li>
+          <li><strong>Encrypted vault</strong> — credentials are encrypted in the browser with the user’s passphrase (PBKDF2 + AES-GCM) before they leave the computer.</li>
+          <li><strong>AI assistant</strong> — answers questions without seeing client names: it only knows how many clients there are.</li>
+          <li><strong>Import and portability</strong> — imports SAF-T or CSV/Excel from TOConline, Moloni, InvoiceXpress, Vendus, Primavera, Sage and PHC; exports or restores the whole office as one file.</li>
+        </ul>
+        <h3>Result</h3>
+        <p>Live at <a href="https://estudo360.pt/" rel="noopener">estudo360.pt</a>. The public site presents the product and lets visitors click through four example views of the app: overview, tax simulator, accounting and documents. The full workspace, including the AI assistant, sits behind a private login. The screenshots below come from the public site; preview data is illustrative, as marked on the site.</p>
+        <ul class="tags"><li>React + Vite</li><li>Cloudflare Pages</li><li>SAF-T 1.04_01</li><li>PDF / Word / Excel export</li><li>AI assistant</li></ul>
+        <div class="status"><span class="dot"></span> Live · client platform</div>
+      </div>
+      <div class="shots">
+        <figure class="shot">
+          <div class="frame"><img src="img/estudo360-home.jpg" width="1400" height="874" alt="Estudo 360 home page: 'O escritório todo, em órbita.'" loading="lazy" /></div>
+          <figcaption><b>01</b><span>Home page: “O escritório todo, em órbita.”</span></figcaption>
+        </figure>
+        <div class="grid-2">
+          <figure class="shot">
+            <div class="frame"><img src="img/estudo360-sistema.jpg" width="1400" height="874" alt="The five blocks: simulators, accounting, documents, office and vault." loading="lazy" /></div>
+            <figcaption><b>02</b><span>Five blocks: simulators, accounting, documents, office and vault.</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/estudo360-simuladores.jpg" width="1400" height="874" alt="The 11 simulators, from IRS and Previsão to IMT, real estate and diagnosis." loading="lazy" /></div>
+            <figcaption><b>03</b><span>The 11 simulators, from IRS and Previsão to IMT and real estate.</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/estudo360-por-dentro-fiscal.jpg" width="1400" height="874" alt="Interactive preview of a tax simulator comparing sole trader and company, with example data." loading="lazy" /></div>
+            <figcaption><b>04</b><span>Tax simulator: sole trader vs company (example data).</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/estudo360-por-dentro-contabilidade.jpg" width="1400" height="874" alt="Interactive preview of the accounting journal and trial balance, SAF-T 1.04_01." loading="lazy" /></div>
+            <figcaption><b>05</b><span>Accounting journal and trial balance, SAF-T 1.04_01.</span></figcaption>
+          </figure>
+          <figure class="shot span-all">
+            <div class="frame"><img src="img/estudo360-por-dentro-documentos.jpg" width="1400" height="874" alt="Interactive preview of the 26 documents with the firm's brand, exportable to PDF, Word, Excel and CSV." loading="lazy" /></div>
+            <figcaption><b>06</b><span>26 documents with the firm’s brand — PDF, Word, Excel and CSV.</span></figcaption>
+          </figure>
+        </div>
+        <figure class="shot" style="max-width: 420px;">
+          <div class="frame" style="border-radius: 18px;"><img src="img/estudo360-mobile-home.jpg" width="390" height="844" alt="Estudo 360 home page on mobile at 390 pixels wide." loading="lazy" /></div>
+          <figcaption><b>07</b><span>Mobile home, 390 px.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= 03 EDAX ================= -->
+  <article class="case reveal" id="edax">
+    <div class="case-head">
+      <div>
+        <div class="case-num"><b>03</b> <span>Client · Vehicle import &amp; export · 2026</span> <span>Live apps + audit reports</span></div>
+        <h2>EDAX — paperwork and catalogues that check themselves</h2>
+      </div>
+      <p class="case-lede">A phone app that reads vehicle registration documents by photo, an internal vehicle inventory, and catalogue audits that found hundreds of specs that didn’t match the real cars.</p>
+    </div>
+    <div class="case-body">
+      <div class="case-text">
+        <h3>The problem</h3>
+        <p>Reading vehicle registration documents (DUA) by hand is slow and error-prone. The vehicle inventory lived in disconnected sheets. And the public catalogue had listings whose specs didn’t match the real cars — traction, power, doors, seats — which costs trust and creates returns.</p>
+        <h3>What was built</h3>
+        <ul>
+          <li><strong>EDAX DUA</strong> — a mobile-first PWA: photograph the front and back of a DUA (up to four photos in a row); OCR extracts the printed fields, shows them for review, flags uncertain fields and conflicts, stores every document field and exports CSV.</li>
+          <li><strong>EDAX Inventory</strong> — an internal vehicle inventory PWA: a car is registered by photographing its QR label (or, without a label, the chassis and a photo of the car); search by plate, VIN, ID or model; CSV export.</li>
+          <li><strong>Catalogue audit — Standvirtual:</strong> 1,166 ads checked against official manufacturer specs and gallery photos → <strong>138 confirmed errors in 121 cars</strong> (10 error types, 11 more to confirm), each with proof and a link, plus CSV export.</li>
+          <li><strong>Catalogue audit — edax.pt:</strong> 1,165 vehicles checked the same way → <strong>163 confirmed errors in 146 cars</strong> (14 error types), each with proof and a link.</li>
+        </ul>
+        <h3>Result</h3>
+        <p>Both apps are live at <a href="https://edaxdua.pages.dev/" rel="noopener">edaxdua.pages.dev</a> and <a href="https://edax-inventario.pages.dev/" rel="noopener">edax-inventario.pages.dev</a>, work on a 390 px phone screen, and ship a web manifest and service worker. The audit reports are HTML dashboards with filters and CSV downloads — live at <a href="https://media.pontofinal.site/edax-auditoria/" rel="noopener">media.pontofinal.site/edax-auditoria/</a>; the numbers above are the ones shown in the reports captured below. Vehicle photos, plates and VINs are blurred in the screenshots on purpose.</p>
+        <ul class="tags"><li>PWA</li><li>OCR</li><li>Node API</li><li>Cloudflare Pages</li><li>Data audit</li></ul>
+        <div class="status"><span class="dot"></span> Live · client apps &amp; reports</div>
+      </div>
+      <div class="shots">
+        <figure class="shot">
+          <div class="frame"><img src="img/edax-auditoria-standvirtual-top.jpg" width="1400" height="874" alt="EDAX catalogue audit dashboard for Standvirtual: 1,166 ads checked, 138 confirmed errors in 121 cars." loading="lazy" /></div>
+          <figcaption><b>01</b><span>Standvirtual audit: 1,166 ads checked → 138 confirmed errors in 121 cars, each with proof and link.</span></figcaption>
+        </figure>
+        <div class="grid-2">
+          <figure class="shot">
+            <div class="frame"><img src="img/edax-auditoria-edaxpt-top.jpg" width="1400" height="874" alt="EDAX catalogue audit dashboard for edax.pt: 1,165 vehicles checked, 163 confirmed errors in 146 cars." loading="lazy" /></div>
+            <figcaption><b>02</b><span>edax.pt audit: 1,165 vehicles → 163 confirmed errors in 146 cars.</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/edax-auditoria-standvirtual-erros.jpg" width="1400" height="874" alt="Error list from the Standvirtual audit with the evidence for each error." loading="lazy" /></div>
+            <figcaption><b>03</b><span>Error list with evidence for each finding.</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/edax-dua-scan.jpg" width="1400" height="874" alt="EDAX DUA scan screen: take up to four photos of the front and back of a vehicle registration document." loading="lazy" /></div>
+            <figcaption><b>04</b><span>EDAX DUA: up to four photos per document, grouped automatically.</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/edax-dua-desktop.jpg" width="1400" height="874" alt="EDAX DUA desktop home screen." loading="lazy" /></div>
+            <figcaption><b>05</b><span>EDAX DUA home.</span></figcaption>
+          </figure>
+          <figure class="shot span-all">
+            <div class="frame"><img src="img/edax-inventario-desktop.jpg" width="1400" height="874" alt="EDAX Inventory: 11 vehicles in stock; photos, plates and VINs blurred on purpose." loading="lazy" /></div>
+            <figcaption><b>06</b><span>EDAX Inventory: 11 vehicles in stock, search and CSV export — identities blurred on purpose.</span></figcaption>
+          </figure>
+          <figure class="shot span-all">
+            <div class="frame"><img src="img/edax-inventario-form.jpg" width="1400" height="874" alt="EDAX Inventory: form to add a vehicle." loading="lazy" /></div>
+            <figcaption><b>07</b><span>Adding a vehicle.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= 04 MOTORES ================= -->
+  <article class="case reveal" id="motores">
+    <div class="case-head">
+      <div>
+        <div class="case-num"><b>04</b> <span>Used car parts · Stock &amp; sales · 2026</span> <span>Live at motoresusados-analise.pages.dev</span></div>
+        <h2>MotoresUsados — from a spreadsheet to a stock catalogue</h2>
+      </div>
+      <p class="case-lede">A catalogue-style stock manager with photos, batch edits, history and undo — plus an aggregator that shows where every part is listed, and where it is missing.</p>
+    </div>
+    <div class="case-body">
+      <div class="case-text">
+        <h3>The problem</h3>
+        <p>The stock lived in a big Excel sheet. The website, OLX and the Excel drifted apart, so nobody knew which reference was missing where. And staff needed something simpler than a spreadsheet to check and edit parts.</p>
+        <h3>What was built</h3>
+        <ul>
+          <li><strong>A catalogue-style stock manager:</strong> 17 category tiles, large cards with photo, reference, brand and size, state chips; an item sheet with grouped fields; add new part; swap photo with in-browser compression; batch actions (state, location, price); history and undo.</li>
+          <li><strong>An aggregator that cross-checks website × OLX × Excel:</strong> one row per reference with three columns (Site, OLX, Excel) showing where it is listed, where it is missing, price differences, discounts and alerts — refreshed every 10 minutes.</li>
+          <li><strong>More in the same hub:</strong> a wheel-fitment simulator (“which rims fit my car”) and a stock-location map. Writes go through a password-protected API with audit trail, conflict checks on batch edits and live updates via server-sent events.</li>
+        </ul>
+        <h3>Result</h3>
+        <p>Live at <a href="https://motoresusados-analise.pages.dev/" rel="noopener">motoresusados-analise.pages.dev</a> and <a href="https://motoresusados-analise.pages.dev/gestao/" rel="noopener">/gestao/</a>; checked on desktop (1440 × 900) and phone (390 × 844). On capture day the Jantes category showed 443 references and the aggregator showed 1,850 references (1,036 on the site, 719 on OLX, 1,849 in Excel), with 395 items flagged by an alert.</p>
+        <ul class="tags"><li>Node + SQLite</li><li>VPS + nginx</li><li>Excel pipeline</li><li>SSE live updates</li><li>Audit trail + undo</li></ul>
+        <div class="status"><span class="dot"></span> Live · stock system &amp; aggregator</div>
+      </div>
+      <div class="shots">
+        <figure class="shot">
+          <div class="frame"><img src="img/motores-gestao-tiles.jpg" width="1400" height="874" alt="MotoresUsados stock management: category tiles." loading="lazy" /></div>
+          <figcaption><b>01</b><span>Stock manager: category tiles, built to feel like a catalogue — not a spreadsheet.</span></figcaption>
+        </figure>
+        <div class="grid-2">
+          <figure class="shot">
+            <div class="frame"><img src="img/motores-gestao-jantes.jpg" width="1400" height="874" alt="Jantes category: 443 references in large cards with photo, reference, brand, size, state and price." loading="lazy" /></div>
+            <figcaption><b>02</b><span>Jantes: 443 references, state chips and search.</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/motores-gestao-ficha.jpg" width="1400" height="874" alt="Item sheet with photo, grouped fields, previous and next buttons and save." loading="lazy" /></div>
+            <figcaption><b>03</b><span>Item sheet: grouped fields, previous/next, save.</span></figcaption>
+          </figure>
+          <figure class="shot span-all">
+            <div class="frame"><img src="img/motores-agregador-desktop.jpg" width="1400" height="874" alt="Aggregator: one line per reference across website, OLX and Excel, showing where each item is missing." loading="lazy" /></div>
+            <figcaption><b>04</b><span>Aggregator: 1,850 references — website × OLX × Excel in one line of sight.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= HOW I WORK ================= -->
+  <section class="how reveal" aria-label="How I work">
+    <h2>Built fast, tested for real — <em>not a demo.</em></h2>
+    <div class="how-grid">
+      <div class="how-item">
+        <b>01 — AI-assisted, human-tested</b>
+        <p>OpenCode and Claude write code; I test every flow in a real browser on desktop and mobile before calling it done.</p>
+      </div>
+      <div class="how-item">
+        <b>02 — Small stack</b>
+        <p>React/Vite, Cloudflare Pages Functions/Workers and Node/SQLite. Fast to ship, cheap to host, easy to hand over.</p>
+      </div>
+      <div class="how-item">
+        <b>03 — Live proof</b>
+        <p>Every project here is online and clickable. You can open the links and check before talking to me.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cta" id="contact">
+    <p class="kicker">Have a messy process or an old website?</p>
+    <h2>Let’s turn it into something that <em>works.</em></h2>
+    <div class="cta-row">
+      <a class="btn accent" href="https://pontofinal.site/">pontofinal.site ↗</a>
+      <span class="cta-note">AI agents · Automations · Websites · Lead systems</span>
+    </div>
+    <div class="foot">
+      <span>© 2026 PontoFinal.site — Selected work</span>
+      <span>All screenshots captured from live products on 30 Dec 2026</span>
+    </div>
+  </footer>
+
+</div>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>
