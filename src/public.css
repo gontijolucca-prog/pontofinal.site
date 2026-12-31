@@ -431,6 +431,7 @@ body.pf-public main::after {
   letter-spacing: -0.01em;
   padding: 6px 0;
   color: var(--pf-ink);
+  white-space: nowrap;
 }
 
 .pf-nav-link::after {
@@ -2703,7 +2704,8 @@ body.pf-public main::after {
   }
 }
 
-@media (max-width: 960px) {
+/* Menu hambúrguer até 1140px (o logo com "by Lucca" alarga a nav) */
+@media (max-width: 1140px) {
   .pf-nav-desktop {
     display: none;
   }
@@ -2711,7 +2713,9 @@ body.pf-public main::after {
   .pf-burger {
     display: block;
   }
+}
 
+@media (max-width: 960px) {
   .pf-hero {
     min-height: auto;
     padding-top: 124px;

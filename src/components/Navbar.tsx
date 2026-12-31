@@ -66,7 +66,7 @@ export default function Navbar() {
       }
     };
     const onResize = () => {
-      if (window.innerWidth > 960) setOpen(false);
+      if (window.innerWidth > 1140) setOpen(false);
     };
     window.addEventListener('keydown', onKey);
     window.addEventListener('resize', onResize);
