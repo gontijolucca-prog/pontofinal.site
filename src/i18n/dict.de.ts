@@ -9,12 +9,12 @@ import type { Messages } from './dict.pt';
 
 const de: Messages = {
   meta: {
-    homeTitle: 'KI-Automatisierungen für Unternehmen — PontoFinal.site | Leiria',
+    homeTitle: 'KI-Automatisierungen für Unternehmen — PontoFinal.site by Lucca | Leiria',
     homeDescription:
-      'KI-Automatisierungen, KI-Agenten, Websites und Landingpages für Unternehmen in Portugal und in ganz Europa. Wir übernehmen die Routinearbeit. Kostenlose und unverbindliche Analyse.',
-    agentsTitle: 'KI-Agenten-Katalog — PontoFinal.site',
+      'PontoFinal.site by Lucca — KI-Automatisierungen, KI-Agenten, Websites und Landingpages für Unternehmen in Portugal und in ganz Europa. Wir übernehmen die Routinearbeit. Kostenlose und unverbindliche Analyse.',
+    agentsTitle: 'KI-Agenten-Katalog — PontoFinal.site by Lucca',
     agentsDescription:
-      'KI-Agenten für Buchhaltung, Werkstätten, Praxen, Hotellerie, Versicherungen, Logistik und mehr. Finde den passenden Agenten für dein Unternehmen und fordere eine kostenlose Einschätzung an.',
+      'PontoFinal.site by Lucca — KI-Agenten für Buchhaltung, Werkstätten, Praxen, Hotellerie, Versicherungen, Logistik und mehr. Finde den passenden Agenten für dein Unternehmen und fordere eine kostenlose Einschätzung an.',
   },
   common: {
     email: 'geral@pontofinal.site',
@@ -28,7 +28,7 @@ const de: Messages = {
     faq: 'Fragen',
     contact: 'Kontakt',
     cta: 'Kostenlose Analyse',
-    homeLabel: 'PontoFinal.site — Startseite',
+    homeLabel: 'PontoFinal.site by Lucca — Startseite',
     mainNav: 'Hauptnavigation',
     mobileNav: 'Mobiles Menü',
     openMenu: 'Menü öffnen',
@@ -46,7 +46,7 @@ const de: Messages = {
     terms: 'Allgemeine Geschäftsbedingungen',
     privacy: 'Datenschutzerklärung',
     admin: 'Admin',
-    rights: '© 2026 PontoFinal.site. Alle Rechte vorbehalten.',
+    rights: '© 2026 PontoFinal.site by Lucca. Alle Rechte vorbehalten.',
     support: 'Support:',
   },
   pipeline: {

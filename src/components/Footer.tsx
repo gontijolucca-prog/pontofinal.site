@@ -30,6 +30,7 @@ export default function Footer() {
           <div className="pf-footer-brand">
             <Link to="/" className="pf-logo pf-logo-light" aria-label={t.nav.homeLabel}>
               PontoFinal<em>.</em><span>site</span>
+              <span className="pf-logo-by">by Lucca</span>
             </Link>
             <p>
               {t.footer.tagline1}

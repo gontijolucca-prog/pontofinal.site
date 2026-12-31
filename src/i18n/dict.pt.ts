@@ -11,12 +11,12 @@ import type { DeepString } from './types';
 
 const pt = {
   meta: {
-    homeTitle: 'Automações com IA para empresas — PontoFinal.site | Leiria',
+    homeTitle: 'Automações com IA para empresas — PontoFinal.site by Lucca | Leiria',
     homeDescription:
-      'Automações com IA, agentes de IA, sites e landing pages para empresas. Tratamos do trabalho repetitivo. Diagnóstico gratuito e sem compromisso.',
-    agentsTitle: 'Catálogo de agentes de IA — PontoFinal.site',
+      'PontoFinal.site by Lucca — automações com IA, agentes de IA, sites e landing pages para empresas. Tratamos do trabalho repetitivo. Diagnóstico gratuito e sem compromisso.',
+    agentsTitle: 'Catálogo de agentes de IA — PontoFinal.site by Lucca',
     agentsDescription:
-      'Agentes de IA para contabilidade, oficinas, clínicas, hotelaria, seguros, logística e mais. Encontra o agente certo para o teu negócio e pede uma avaliação gratuita.',
+      'PontoFinal.site by Lucca — agentes de IA para contabilidade, oficinas, clínicas, hotelaria, seguros, logística e mais. Encontra o agente certo para o teu negócio e pede uma avaliação gratuita.',
   },
   common: {
     email: 'geral@pontofinal.site',
@@ -30,7 +30,7 @@ const pt = {
     faq: 'Perguntas',
     contact: 'Contacto',
     cta: 'Diagnóstico gratuito',
-    homeLabel: 'PontoFinal.site — início',
+    homeLabel: 'PontoFinal.site by Lucca — início',
     mainNav: 'Navegação principal',
     mobileNav: 'Menu móvel',
     openMenu: 'Abrir menu',
@@ -48,7 +48,7 @@ const pt = {
     terms: 'Termos e Condições',
     privacy: 'Política de Privacidade',
     admin: 'Admin',
-    rights: '© 2026 Pontofinal.site. Todos os direitos reservados.',
+    rights: '© 2026 PontoFinal.site by Lucca. Todos os direitos reservados.',
     support: 'Suporte:',
   },
   pipeline: {

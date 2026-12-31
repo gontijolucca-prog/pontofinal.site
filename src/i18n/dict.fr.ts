@@ -10,12 +10,12 @@ import type { Messages } from './dict.pt';
 
 const fr: Messages = {
   meta: {
-    homeTitle: 'Automatisations IA pour entreprises — PontoFinal.site | Leiria',
+    homeTitle: 'Automatisations IA pour entreprises — PontoFinal.site by Lucca | Leiria',
     homeDescription:
-      'Automatisations IA, agents IA, sites et landing pages pour les entreprises au Portugal et dans toute l’Europe. On s’occupe du travail répétitif. Diagnostic gratuit et sans engagement.',
-    agentsTitle: 'Catalogue d’agents IA — PontoFinal.site',
+      'PontoFinal.site by Lucca — automatisations IA, agents IA, sites et landing pages pour les entreprises au Portugal et dans toute l’Europe. On s’occupe du travail répétitif. Diagnostic gratuit et sans engagement.',
+    agentsTitle: 'Catalogue d’agents IA — PontoFinal.site by Lucca',
     agentsDescription:
-      'Des agents IA pour la comptabilité, les garages, les cliniques, l’hôtellerie, l’assurance, la logistique et plus encore. Trouvez l’agent adapté à votre activité et demandez une évaluation gratuite.',
+      'PontoFinal.site by Lucca — des agents IA pour la comptabilité, les garages, les cliniques, l’hôtellerie, l’assurance, la logistique et plus encore. Trouvez l’agent adapté à votre activité et demandez une évaluation gratuite.',
   },
   common: {
     email: 'geral@pontofinal.site',
@@ -29,7 +29,7 @@ const fr: Messages = {
     faq: 'Questions',
     contact: 'Contact',
     cta: 'Diagnostic gratuit',
-    homeLabel: 'PontoFinal.site — accueil',
+    homeLabel: 'PontoFinal.site by Lucca — accueil',
     mainNav: 'Navigation principale',
     mobileNav: 'Menu mobile',
     openMenu: 'Ouvrir le menu',
@@ -47,7 +47,7 @@ const fr: Messages = {
     terms: 'Conditions générales',
     privacy: 'Politique de confidentialité',
     admin: 'Admin',
-    rights: '© 2026 PontoFinal.site. Tous droits réservés.',
+    rights: '© 2026 PontoFinal.site by Lucca. Tous droits réservés.',
     support: 'Support :',
   },
   pipeline: {

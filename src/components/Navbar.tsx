@@ -114,6 +114,7 @@ export default function Navbar() {
         <div className="pf-wrap pf-nav-inner">
           <Link to="/" className="pf-logo" onClick={handleLogoClick} aria-label={t.nav.homeLabel}>
             PontoFinal<em>.</em><span>site</span>
+            <span className="pf-logo-by">by Lucca</span>
           </Link>
 
           <div className="pf-nav-desktop">

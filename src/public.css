@@ -356,6 +356,10 @@ body.pf-public main::after {
   color: rgba(255, 255, 255, 0.55);
 }
 
+.pf-nav.is-menu .pf-logo .pf-logo-by {
+  color: rgba(255, 255, 255, 0.62);
+}
+
 .pf-nav.is-menu .pf-nav-desktop {
   opacity: 0;
   pointer-events: none;
@@ -396,6 +400,15 @@ body.pf-public main::after {
   font-weight: 400;
   color: var(--pf-muted);
   letter-spacing: -0.035em;
+}
+
+.pf-logo .pf-logo-by {
+  margin-left: 0.5em;
+  font-size: 0.48em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--pf-muted);
+  white-space: nowrap;
 }
 
 .pf-nav-desktop {
@@ -2415,6 +2428,10 @@ body.pf-public main::after {
 
 .pf-logo-light span {
   color: rgba(255, 255, 255, 0.55);
+}
+
+.pf-logo-light .pf-logo-by {
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .pf-footer-top {

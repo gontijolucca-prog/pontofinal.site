@@ -8,12 +8,12 @@ import type { Messages } from './dict.pt';
 
 const en: Messages = {
   meta: {
-    homeTitle: 'AI automation for business — PontoFinal.site | Leiria',
+    homeTitle: 'AI automation for business — PontoFinal.site by Lucca | Leiria',
     homeDescription:
-      'AI automation, AI agents, websites and landing pages for businesses in Portugal and across Europe. We take the repetitive work off your hands. Free, no-obligation assessment.',
-    agentsTitle: 'AI agent catalogue — PontoFinal.site',
+      'PontoFinal.site by Lucca — AI automation, AI agents, websites and landing pages for businesses in Portugal and across Europe. We take the repetitive work off your hands. Free, no-obligation assessment.',
+    agentsTitle: 'AI agent catalogue — PontoFinal.site by Lucca',
     agentsDescription:
-      'AI agents for accounting, garages, clinics, hospitality, insurance, logistics and more. Find the right agent for your business and request a free assessment.',
+      'PontoFinal.site by Lucca — AI agents for accounting, garages, clinics, hospitality, insurance, logistics and more. Find the right agent for your business and request a free assessment.',
   },
   common: {
     email: 'geral@pontofinal.site',
@@ -27,7 +27,7 @@ const en: Messages = {
     faq: 'FAQ',
     contact: 'Contact',
     cta: 'Free assessment',
-    homeLabel: 'PontoFinal.site — home',
+    homeLabel: 'PontoFinal.site by Lucca — home',
     mainNav: 'Main navigation',
     mobileNav: 'Mobile menu',
     openMenu: 'Open menu',
@@ -45,7 +45,7 @@ const en: Messages = {
     terms: 'Terms & Conditions',
     privacy: 'Privacy Policy',
     admin: 'Admin',
-    rights: '© 2026 Pontofinal.site. All rights reserved.',
+    rights: '© 2026 PontoFinal.site by Lucca. All rights reserved.',
     support: 'Support:',
   },
   pipeline: {
