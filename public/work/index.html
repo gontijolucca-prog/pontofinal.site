@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Selected work — PontoFinal.site</title>
-<meta name="description" content="Real projects built by Lucca Gontijo / PontoFinal.site: a five-language AI-agent catalogue, an accounting platform, OCR apps for vehicle documents and a stock catalogue that replaced a spreadsheet. Every screenshot is from the live product." />
+<meta name="description" content="Real projects built by Lucca Gontijo / PontoFinal.site: a five-language AI-agent catalogue, an accounting platform and a stock catalogue that replaced a spreadsheet. Every screenshot is from the live product." />
 <meta name="robots" content="index,follow" />
 <meta property="og:title" content="Selected work — PontoFinal.site" />
-<meta property="og:description" content="Four real products: multilingual AI-agent catalogue, accounting platform, OCR for vehicle documents, stock catalogue." />
+<meta property="og:description" content="Three real products: multilingual AI-agent catalogue, accounting platform, stock catalogue." />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -106,7 +106,7 @@
 
   /* ---------- stats strip ---------- */
   .stats {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
     border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
     margin: clamp(26px, 4vw, 44px) 0 0;
   }
@@ -206,8 +206,7 @@
     <nav class="top-nav" aria-label="Sections">
       <a href="#pontofinal">01 PontoFinal</a>
       <a href="#estudo360">02 Estudo 360</a>
-      <a href="#edax">03 EDAX</a>
-      <a href="#motores">04 MotoresUsados</a>
+      <a href="#motores">03 MotoresUsados</a>
     </nav>
     <a class="pill" href="https://pontofinal.site/"><span class="dot"></span> pontofinal.site</a>
   </header>
@@ -216,7 +215,7 @@
     <p class="kicker">Real products · Live screenshots · No mockups</p>
     <h1>Software that does the <em>boring work.</em></h1>
     <div class="hero-foot">
-      <p>Four real projects built with <strong>OpenCode, Claude and a lot of testing in real browsers</strong>: a five-language AI-agent catalogue, an accounting platform, OCR apps for vehicle documents, and a stock catalogue that replaced a spreadsheet. <strong>Every screenshot below is from the live product.</strong></p>
+      <p>Three real projects built with <strong>OpenCode, Claude and a lot of testing in real browsers</strong>: a five-language AI-agent catalogue, an accounting platform, and a stock catalogue that replaced a spreadsheet. <strong>Every screenshot below is from the live product.</strong></p>
       <div class="hero-links">
         <a class="btn solid" href="#pontofinal">See the work ↓</a>
         <a class="btn" href="https://pontofinal.site/">Visit pontofinal.site ↗</a>
@@ -226,7 +225,7 @@
       <div class="stat" role="listitem"><b>5</b><span>languages live</span></div>
       <div class="stat" role="listitem"><b>40</b><span>AI agents in the catalogue</span></div>
       <div class="stat" role="listitem"><b>2,051</b><span>business leads in the private database</span></div>
-      <div class="stat" role="listitem"><b>1,166</b><span>vehicle ads checked in the EDAX audit</span></div>
+      <div class="stat" role="listitem"><b>11</b><span>fiscal and management simulators</span></div>
     </div>
   </section>
 
@@ -364,71 +363,11 @@
     </div>
   </article>
 
-  <!-- ================= 03 EDAX ================= -->
-  <article class="case reveal" id="edax">
-    <div class="case-head">
-      <div>
-        <div class="case-num"><b>03</b> <span>Client · Vehicle import &amp; export · 2026</span> <span>Live apps + audit reports</span></div>
-        <h2>EDAX — paperwork and catalogues that check themselves</h2>
-      </div>
-      <p class="case-lede">A phone app that reads vehicle registration documents by photo, an internal vehicle inventory, and catalogue audits that found hundreds of specs that didn’t match the real cars.</p>
-    </div>
-    <div class="case-body">
-      <div class="case-text">
-        <h3>The problem</h3>
-        <p>Reading vehicle registration documents (DUA) by hand is slow and error-prone. The vehicle inventory lived in disconnected sheets. And the public catalogue had listings whose specs didn’t match the real cars — traction, power, doors, seats — which costs trust and creates returns.</p>
-        <h3>What was built</h3>
-        <ul>
-          <li><strong>EDAX DUA</strong> — a mobile-first PWA: photograph the front and back of a DUA (up to four photos in a row); OCR extracts the printed fields, shows them for review, flags uncertain fields and conflicts, stores every document field and exports CSV.</li>
-          <li><strong>EDAX Inventory</strong> — an internal vehicle inventory PWA: a car is registered by photographing its QR label (or, without a label, the chassis and a photo of the car); search by plate, VIN, ID or model; CSV export.</li>
-          <li><strong>Catalogue audit — Standvirtual:</strong> 1,166 ads checked against official manufacturer specs and gallery photos → <strong>138 confirmed errors in 121 cars</strong> (10 error types, 11 more to confirm), each with proof and a link, plus CSV export.</li>
-          <li><strong>Catalogue audit — edax.pt:</strong> 1,165 vehicles checked the same way → <strong>163 confirmed errors in 146 cars</strong> (14 error types), each with proof and a link.</li>
-        </ul>
-        <h3>Result</h3>
-        <p>Both apps are live at <a href="https://edaxdua.pages.dev/" rel="noopener">edaxdua.pages.dev</a> and <a href="https://edax-inventario.pages.dev/" rel="noopener">edax-inventario.pages.dev</a>, work on a 390 px phone screen, and ship a web manifest and service worker. The audit reports are HTML dashboards with filters and CSV downloads — live at <a href="https://media.pontofinal.site/edax-auditoria/" rel="noopener">media.pontofinal.site/edax-auditoria/</a>; the numbers above are the ones shown in the reports captured below. Vehicle photos, plates and VINs are blurred in the screenshots on purpose.</p>
-        <ul class="tags"><li>PWA</li><li>OCR</li><li>Node API</li><li>Cloudflare Pages</li><li>Data audit</li></ul>
-        <div class="status"><span class="dot"></span> Live · client apps &amp; reports</div>
-      </div>
-      <div class="shots">
-        <figure class="shot">
-          <div class="frame"><img src="img/edax-auditoria-standvirtual-top.jpg" width="1400" height="874" alt="EDAX catalogue audit dashboard for Standvirtual: 1,166 ads checked, 138 confirmed errors in 121 cars." loading="lazy" /></div>
-          <figcaption><b>01</b><span>Standvirtual audit: 1,166 ads checked → 138 confirmed errors in 121 cars, each with proof and link.</span></figcaption>
-        </figure>
-        <div class="grid-2">
-          <figure class="shot">
-            <div class="frame"><img src="img/edax-auditoria-edaxpt-top.jpg" width="1400" height="874" alt="EDAX catalogue audit dashboard for edax.pt: 1,165 vehicles checked, 163 confirmed errors in 146 cars." loading="lazy" /></div>
-            <figcaption><b>02</b><span>edax.pt audit: 1,165 vehicles → 163 confirmed errors in 146 cars.</span></figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="frame"><img src="img/edax-auditoria-standvirtual-erros.jpg" width="1400" height="874" alt="Error list from the Standvirtual audit with the evidence for each error." loading="lazy" /></div>
-            <figcaption><b>03</b><span>Error list with evidence for each finding.</span></figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="frame"><img src="img/edax-dua-scan.jpg" width="1400" height="874" alt="EDAX DUA scan screen: take up to four photos of the front and back of a vehicle registration document." loading="lazy" /></div>
-            <figcaption><b>04</b><span>EDAX DUA: up to four photos per document, grouped automatically.</span></figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="frame"><img src="img/edax-dua-desktop.jpg" width="1400" height="874" alt="EDAX DUA desktop home screen." loading="lazy" /></div>
-            <figcaption><b>05</b><span>EDAX DUA home.</span></figcaption>
-          </figure>
-          <figure class="shot span-all">
-            <div class="frame"><img src="img/edax-inventario-desktop.jpg" width="1400" height="874" alt="EDAX Inventory: 11 vehicles in stock; photos, plates and VINs blurred on purpose." loading="lazy" /></div>
-            <figcaption><b>06</b><span>EDAX Inventory: 11 vehicles in stock, search and CSV export — identities blurred on purpose.</span></figcaption>
-          </figure>
-          <figure class="shot span-all">
-            <div class="frame"><img src="img/edax-inventario-form.jpg" width="1400" height="874" alt="EDAX Inventory: form to add a vehicle." loading="lazy" /></div>
-            <figcaption><b>07</b><span>Adding a vehicle.</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- ================= 04 MOTORES ================= -->
+  <!-- ================= 03 MOTORES ================= -->
   <article class="case reveal" id="motores">
     <div class="case-head">
       <div>
-        <div class="case-num"><b>04</b> <span>Used car parts · Stock &amp; sales · 2026</span> <span>Live at motoresusados-analise.pages.dev</span></div>
+        <div class="case-num"><b>03</b> <span>Used car parts · Stock &amp; sales · 2026</span> <span>Live at motoresusados-analise.pages.dev</span></div>
         <h2>MotoresUsados — from a spreadsheet to a stock catalogue</h2>
       </div>
       <p class="case-lede">A catalogue-style stock manager with photos, batch edits, history and undo — plus an aggregator that shows where every part is listed, and where it is missing.</p>
